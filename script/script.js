@@ -82,6 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_02_title: 'Nexus — Launcher & Biblioteca',
             tech_02_desc: 'Aplicación de escritorio offline-first con Electron, React 19, TypeScript y SQLite que unifica juegos de Steam, Epic, GOG y emuladores con metadatos automáticos, música temática y soporte de mando.',
             tech_02_cta: 'Ver proyecto',
+            tech_03_desc: 'Explorador interactivo del sistema solar con órbitas animadas, cámara orbital y superficies planetarias procedurales, ejecutado directamente en el navegador.',
+            tech_03_cta: 'Abrir demo',
 
             tech_card_hint: 'En preparación · Editable',
 
@@ -186,6 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_02_title: 'Nexus — Launcher & Library',
             tech_02_desc: 'Offline-first desktop app built with Electron, React 19, TypeScript, and SQLite unifying Steam, Epic, GOG, and emulators with automated metadata, theme music, and gamepad support.',
             tech_02_cta: 'View project',
+            tech_03_desc: 'Interactive solar system explorer with animated orbits, an orbital camera and procedural planetary surfaces, running directly in the browser.',
+            tech_03_cta: 'Open demo',
 
             tech_card_hint: 'Draft slot · Ready to edit',
 
