@@ -1,0 +1,102 @@
+IDEAS PARA PROYECTOS TECNOLOGICOS Y MEJORAS DEL PORTFOLIO
+==========================================================
+
+IDEAS PARA LOS 2 PROYECTOS TECNOLOGICOS (TECH // 01 y TECH // 02)
+------------------------------------------------------------------
+
+Lo ideal es que no sean dos proyectos iguales y que al menos uno sea
+interactivo o visualmente demostrable en la web (para que un reclutador
+lo vea funcionar sin instalar nada).
+
+SLOT 1 (TECH // 01) - Perfil: Sistemas / Vision / Robotica / Graficos
+1. Simulador o panel de telemetria de un robot (Web / Unity / C++)
+   - Visor 3D o 2D en tiempo real de un robot movil (trayectoria, sensores,
+     obstaculos, bateria, logs) con control basico o algoritmo A* /
+     evitacion de obstaculos.
+   - Por que encaja: conecta directamente con Ingenieria Multimedia,
+     robotica y tiempo real.
+
+2. Motor de vision por computador / tracking en tiempo real (C++ / OpenCV o Python)
+   - Deteccion de gestos, seguimiento de objetos o calibracion de camara
+     con metricas de FPS y latencia.
+   - Por que encaja: muy visual en video/GIF y demuestra manejo de
+     procesamiento multimedia real.
+
+3. Pequeno motor de particulas, fluidos o shaders interactivos (WebGL / GLSL / C++)
+   - Demo embebida directamente en la pagina donde se puedan tocar
+     parametros (gravedad, turbulencia, numero de particulas, FPS).
+   - Por que encaja: impacto visual inmediato y demuestra dominio
+     matematico/grafico.
+
+SLOT 2 (TECH // 02) - Perfil: Ingenieria de Software / Herramientas / Web Full-Stack
+1. Herramienta para desarrolladores / pipeline multimedia (C# / Java / CLI / Web)
+   - Ejemplos: compresor/optimizador por lotes de assets (texturas, audio,
+     sprites), generador de niveles procedural o gestor de dialogos/nodos
+     para juegos exportable a JSON.
+   - Por que encaja: demuestra que no solo haces demos, sino software util
+     que resuelve un problema real de produccion.
+
+2. App movil o web con datos en tiempo real (API REST + dashboard)
+   - Ejemplos: monitor de rendimiento/hardware, plataforma de torneos o
+     estadisticas de videojuegos, o app utilitaria con autenticacion y
+     persistencia.
+   - Por que encaja: abre puertas fuera del sector videojuegos
+     (consultoria, producto, ingenieria de software general).
+
+3. Implementacion visual de algoritmos / IA (A*, Dijkstra, Minimax, flocking/Boids)
+   - Sandbox interactivo en el navegador para comparar algoritmos paso a
+     paso con metricas de nodos visitados y tiempo.
+   - Por que encaja: rapido de terminar, muy didactico y excelente para
+     entrevistas tecnicas.
+
+COMBINACION RECOMENDADA
+- TECH // 01: Proyecto de tiempo real / visual / robotica (demuestra el
+  lado multimedia, graficos y sistemas).
+- TECH // 02: Herramienta de software o app con arquitectura limpia
+  (demuestra ingenieria de software "de empresa" + repositorio bien
+  documentado).
+
+
+MEJORAS PARA HACER EL PORTFOLIO MAS PROFESIONAL
+------------------------------------------------
+
+1. Seccion "Sobre mi" + formacion y trayectoria
+   - Anadir un bloque breve con tu Grado en Ingenieria Multimedia, que tipo
+     de puesto buscas (Software / Multimedia / Gameplay / Tools), ubicacion
+     o modalidad (remoto, hibrido, presencial) y opcionalmente una foto
+     profesional.
+
+2. Enlaces de codigo y demos verificables
+   - Anadir un icono directo a tu perfil de GitHub en navbar/footer y
+     botones de "Ver codigo" + "Demo en vivo" en cada tarjeta. Los
+     reclutadores tecnicos valoran poder leer tu codigo.
+
+3. Caso de estudio real (Problema -> Arquitectura -> Retos -> Resultado)
+   - En borova.html y chess2d.html anadir:
+     * Un pequeno diagrama de arquitectura o flujo tecnico.
+     * Un bloque de "Reto tecnico y solucion" (que fallo hubo, que
+       optimizaste y que aprendiste).
+     * Un fragmento corto de codigo real o metricas concretas (FPS,
+       memoria, tiempo de carga).
+
+4. CV separado en espanol y en ingles
+   - Actualmente ambos idiomas apuntan al mismo PDF
+     (assets/resume/Javier_Gascon_Resume.pdf). Tener CV_ES.pdf y CV_EN.pdf
+     y cambiar el enlace automaticamente al pulsar ES / EN.
+
+5. SEO, Open Graph y vista previa al compartir el enlace
+   - Anadir meta tags og:title, og:description, og:image y twitter:card en
+     index.html para que al compartir el enlace en LinkedIn, Discord o
+     WhatsApp aparezca una tarjeta de vista previa elegante.
+
+6. Optimizacion de imagenes y peso
+   - Las portadas actuales son .png grandes (por ejemplo borova.png pesa
+     ~1.7 MB y gameplay.png ~2.8 MB). Pasarlas a WebP reducira el peso un
+     70-85% y acelerara la carga en movil.
+
+7. Micro-detalles de confianza
+   - Boton de "Copiar correo" junto al mailto: con aviso breve "Copiado".
+   - Pagina 404 personalizada en GitHub Pages (404.html) con la misma
+     estetica oscura.
+   - Analitica ligera sin cookies (Cloudflare Web Analytics o Plausible)
+     para ver que proyectos reciben mas visitas.

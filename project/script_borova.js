@@ -1,154 +1,102 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const langToggle = document.getElementById('lang-toggle');
-    const navLinks = document.querySelectorAll('.navbar nav a');
-    const healthBarFill = document.getElementById('health-bar-fill');
-    const healthBarText = document.getElementById('health-bar-text');
+    const i18n = window.PortfolioI18n;
+    i18n.initSharedUI();
 
-    let currentLang = 'en';
+    const langToggle = document.getElementById('lang-toggle');
 
     const texts = {
-        en: {
-            nav: ['Home', 'Development', 'Resume', 'Contact'],
-            title: 'Borova: The Forsaken Village',
-            role: 'Primary Role: <b>Sole Developer</b>',
-            contact: 'You can reach me via email at: <a href="mailto:javier.gascon.14@gmail.com">javier.gascon.14@gmail.com</a>',
-            description: [
-                '<b>Borova: The Forsaken Village</b> is my Final Degree Project, a first-person psychological horror and mystery game developed using Unreal Engine, which received a final grade of <b>10/10</b>. The game focuses on exploration, environmental storytelling, and unraveling a dark narrative within an isolated and unsettling village. Players navigate the eerie landscapes of Borova, piecing together clues and facing psychological challenges to uncover the village\'s hidden secrets and the fate of its forsaken inhabitants.',
-                'Developed entirely in <b>Unreal Engine 5</b>.'
-            ],
-            sections: {
-                core: 'Core Development Work',
-                contact: 'Contact'
-            },
-            contributions: [
-                {
-                    title: 'Core Gameplay Mechanics & Narrative Integration',
-                    intro: 'As the sole developer of Borova, I was responsible for the complete design and implementation of the core gameplay mechanics that define the player experience, including:',
-                    bullets: [
-                        '<b>Player Movement and Interaction:</b> Implementing smooth first-person controls, object interaction systems, and puzzle mechanics.',
-                        '<b>Enemy AI Design and Gameplay Behavior:</b> Designing and programming enemy artificial intelligence capable of detecting, pursuing, and attacking the player, using state-based behaviors and gameplay-driven decision logic.',
-                        '<b>Narrative Delivery Systems:</b> Developing systems for environmental storytelling, notes, documents, and narrative flow.',
-                        '<b>Inventory and Item Management:</b> Creating a functional inventory system for puzzle solving and progression.'
-                    ],
-                    outro: 'A key focus was ensuring that the gameplay mechanics seamlessly integrated with the narrative.'
-                },
-                {
-                    title: 'Psychological Horror Elements & Puzzles',
-                    intro: 'To achieve the desired psychological horror experience, I designed and implemented various elements, including:',
-                    bullets: [
-                        '<b>Puzzle Integration:</b> Thematically relevant puzzles tied to exploration and narrative.',
-                        '<b>Atmospheric Sound Design Implementation:</b> Implementing audio systems to enhance tension and unease.',
-                        '<b>Visual and Subtle Horror Techniques:</b> Environmental changes and subtle effects instead of pure jump scares.'
-                    ],
-                    outro: 'The focus was on creating a sustained atmosphere of dread and suspense.'
-                }
-            ]
-        },
         es: {
-            nav: ['Inicio', 'Desarrollo', 'Currículum', 'Contacto'],
+            page_title: 'Borova: The Forsaken Village — Javier Gascón Pinedo',
+            nav_home: 'Inicio',
+            nav_dev: 'Desarrollo',
+            nav_contact: 'Contacto',
+            back_link: '← Volver a videojuegos',
+            kicker: 'TFG · Nota final 10/10',
             title: 'Borova: The Forsaken Village',
             role: 'Rol Principal: <b>Desarrollador Único</b>',
-            contact: 'Puedes contactarme vía email en: <a href="mailto:javier.gascon.14@gmail.com">javier.gascon.14@gmail.com</a>',
-            description: [
-                '<b>Borova: The Forsaken Village</b> es mi Proyecto de Fin de Grado, un videojuego de terror psicológico y misterio en primera persona desarrollado con Unreal Engine. El juego se centra en la exploración, la narrativa ambiental y el descubrimiento de una historia oscura dentro de un pueblo aislado e inquietante. Los jugadores recorren los paisajes inquietantes de Borova, reuniendo pistas y enfrentándose a desafíos psicológicos para descubrir los secretos ocultos del pueblo y el destino de sus habitantes.',
-                'Desarrollado íntegramente en <b>Unreal Engine 5</b>.'
-            ],
-            sections: {
-                core: 'Trabajo Principal del Desarrollo',
-                contact: 'Contacto'
-            },
-            contributions: [
-                {
-                    title: 'Mecánicas de Juego Principales e Integración Narrativa',
-                    intro: 'Como desarrollador único del proyecto, fui responsable del diseño e implementación de todas las mecánicas principales de juego que definen la experiencia del jugador. Esto incluyó:',
-                    bullets: [
-                        '<b>Movimiento e Interacción del Jugador:</b> Implementación de controles en primera persona fluidos, sistemas de interacción con objetos y mecánicas de puzles.',
-                        '<b>Diseño de IA enemiga y Comportamiento de juego:</b> Diseño y programación de inteligencia artificial enemiga capaz de detectar, perseguir y atacar al jugador, usando comportamientos basados en estados y lógica de decisiones orientada al gameplay.',
-                        '<b>Sistemas de Narrativa:</b> Desarrollo de sistemas para contar historias ambientales, notas, documentos y flujo narrativo.',
-                        '<b>Inventario y Gestión de Objetos:</b> Creación de un sistema de inventario funcional para la resolución de puzzles y la progresión del juego.'
-                    ],
-                    outro: 'Un enfoque clave fue garantizar que las mecánicas de juego se integraran de manera fluida con la narrativa.'
-                },
-                {
-                    "title": "Elementos de Horror Psicológico y Puzzles",
-                    "intro": "Para lograr la experiencia de horror psicológico deseada, diseñé e implementé varios elementos, incluyendo:",
-                    "bullets": [
-                        "<b>Integración de Puzzles:</b> Puzzles temáticamente relevantes vinculados a la exploración y la narrativa.",
-                        "<b>Implementación de Diseño Sonoro Atmosférico:</b> Sistemas de audio implementados para aumentar la tensión y la sensación de inquietud.",
-                        "<b>Técnicas Visuales y Sutiles de Horror:</b> Cambios ambientales y efectos sutiles en lugar de sustos directos."
-                    ],
-                    "outro": "El enfoque se centró en crear una atmósfera sostenida de miedo y suspense."
-                }
-            ]
+            engine: 'Motor: <b>Unreal Engine 5</b>',
+            desc_1: '<b>Borova: The Forsaken Village</b> es mi Trabajo de Fin de Grado, un videojuego de exploración y terror psicológico en primera persona desarrollado en Unreal Engine 5 que obtuvo una calificación final de <b>10/10</b>. Se centra en la narrativa ambiental, la resolución de puzles y la creación de una atmósfera inquietante dentro de un pueblo aislado.',
+            desc_2: 'Desarrollado íntegramente en <b>Unreal Engine 5</b> combinando <b>C++</b> para la base de sistemas y <b>Blueprints</b> para las interacciones de escena.',
+            section_core: 'Trabajo principal del desarrollo',
+            c1_title: 'Mecánicas principales e integración narrativa',
+            c1_intro: 'Como desarrollador único del proyecto, diseñé e implementé todas las mecánicas principales que definen la experiencia del jugador:',
+            c1_b1: '<b>Movimiento e interacción:</b> Controles fluidos en primera persona, sistema de interacción con objetos y mecánicas de puzles combinando C++ y Blueprints.',
+            c1_b2: '<b>IA enemiga y comportamiento:</b> Inteligencia artificial capaz de detectar, perseguir y atacar al jugador mediante estados y lógica de decisión orientada al gameplay.',
+            c1_b3: '<b>Sistemas de narrativa:</b> Narrativa ambiental, notas, documentos interactuables y control del flujo narrativo ligado a la progresión.',
+            c1_b4: '<b>Inventario y objetos:</b> Sistema funcional para recoger y utilizar objetos clave en la resolución de puzles.',
+            c1_outro: 'El objetivo central fue integrar la jugabilidad de forma natural con la narrativa y la tensión psicológica.',
+            c2_title: 'Atmósfera de terror psicológico y puzles',
+            c2_intro: 'Para sostener la experiencia de terror psicológico diseñé e integré distintos sistemas y técnicas:',
+            c2_b1: '<b>Integración de puzles:</b> Desafíos temáticos conectados con la exploración y las pistas del entorno.',
+            c2_b2: '<b>Diseño sonoro atmosférico:</b> Implementación en el sistema de audio de Unreal Engine para reforzar tensión e inquietud.',
+            c2_b3: '<b>Técnicas visuales sutiles:</b> Cambios ambientales y efectos progresivos frente al abuso de sustos directos.',
+            c2_outro: 'El enfoque buscó construir una tensión constante centrada en la exploración y el misterio.',
+            contact_kicker: 'Contacto',
+            contact_title: '¿Hablamos?',
+            contact_text: 'Puedes escribirme directamente por correo electrónico a:',
+            copy_email: 'Copiar correo',
+            footer_copy: '© 2026 Javier Gascón Pinedo. Todos los derechos reservados.'
+        },
+        en: {
+            page_title: 'Borova: The Forsaken Village — Javier Gascón Pinedo',
+            nav_home: 'Home',
+            nav_dev: 'Development',
+            nav_contact: 'Contact',
+            back_link: '← Back to games',
+            kicker: 'Thesis · Final grade 10/10',
+            title: 'Borova: The Forsaken Village',
+            role: 'Primary Role: <b>Sole Developer</b>',
+            engine: 'Engine: <b>Unreal Engine 5</b>',
+            desc_1: '<b>Borova: The Forsaken Village</b> is my Final Degree Project, a first-person psychological horror and exploration game developed in Unreal Engine 5 that received a final grade of <b>10/10</b>. It focuses on environmental storytelling, puzzle solving, and building an unsettling atmosphere inside an isolated village.',
+            desc_2: 'Developed entirely in <b>Unreal Engine 5</b>, combining <b>C++</b> for core systems and <b>Blueprints</b> for in-world interactions.',
+            section_core: 'Core Development Work',
+            c1_title: 'Core Gameplay Mechanics & Narrative Integration',
+            c1_intro: 'As the sole developer, I designed and implemented all core gameplay mechanics that define the player experience:',
+            c1_b1: '<b>Movement and interaction:</b> Smooth first-person controls, object interaction systems, and puzzle mechanics combining C++ and Blueprints.',
+            c1_b2: '<b>Enemy AI and behavior:</b> Artificial intelligence capable of detecting, pursuing, and attacking the player using state-based gameplay logic.',
+            c1_b3: '<b>Narrative systems:</b> Environmental storytelling, interactable notes and documents, and progression-aligned narrative flow.',
+            c1_b4: '<b>Inventory and items:</b> Functional inventory system to collect and use key items for solving puzzles.',
+            c1_outro: 'A key focus was integrating gameplay seamlessly with narrative and psychological tension.',
+            c2_title: 'Psychological Horror Atmosphere & Puzzles',
+            c2_intro: 'To sustain the psychological horror experience, I designed and implemented several techniques and systems:',
+            c2_b1: '<b>Puzzle integration:</b> Thematically relevant puzzles linked to exploration and environmental clues.',
+            c2_b2: '<b>Atmospheric sound implementation:</b> Audio integration in Unreal Engine to reinforce tension and unease.',
+            c2_b3: '<b>Subtle visual techniques:</b> Environmental shifts and gradual effects rather than relying on jump scares.',
+            c2_outro: 'The goal was to build sustained dread centered on exploration and mystery.',
+            contact_kicker: 'Contact',
+            contact_title: 'Let’s talk',
+            contact_text: 'You can reach me directly via email at:',
+            copy_email: 'Copy email',
+            footer_copy: '© 2026 Javier Gascón Pinedo. All rights reserved.'
         }
     };
 
-    function updateLangButton() {
-        langToggle.textContent = currentLang === 'en' ? 'Español' : 'English';
+    let currentLang = i18n.getLang();
+
+    function applyLanguage() {
+        const dict = texts[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-lang-key]').forEach(el => {
+            const key = el.getAttribute('data-lang-key');
+            if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-lang-html]').forEach(el => {
+            const key = el.getAttribute('data-lang-html');
+            if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        i18n.renderToggleButton(langToggle, currentLang);
     }
 
-    function translate() {
-        // NAV
-        navLinks.forEach((link, i) => {
-            link.textContent = texts[currentLang].nav[i];
+    if (langToggle) {
+        langToggle.addEventListener('click', () => {
+            currentLang = i18n.setLang(currentLang === 'es' ? 'en' : 'es');
+            applyLanguage();
         });
-
-        // TITLE
-        document.querySelector('#project h1').textContent = texts[currentLang].title;
-        document.title = texts[currentLang].title;
-
-        // ROLE
-        document.querySelector('.info-item p').innerHTML = texts[currentLang].role;
-
-        // DESCRIPTION
-        document.querySelectorAll('.project-description').forEach((p, i) => {
-            p.innerHTML = texts[currentLang].description[i];
-        });
-
-        // Cambiar contacto
-        document.querySelector('.contact-text').innerHTML = texts[currentLang].contact;
-
-        // SECTION TITLES
-        document.querySelector('#project h2').textContent = texts[currentLang].sections.core;
-        document.querySelector('#contact h2').textContent = texts[currentLang].sections.contact;
-
-        // CONTRIBUTIONS
-        document.querySelectorAll('.contribution-item').forEach((item, i) => {
-            const data = texts[currentLang].contributions[i];
-            item.querySelector('h3').textContent = data.title;
-            item.querySelector('p').textContent = data.intro;
-
-            const lis = item.querySelectorAll('ul li');
-            lis.forEach((li, index) => {
-                li.innerHTML = data.bullets[index];
-            });
-
-            item.querySelectorAll('p')[1].textContent = data.outro;
-        });
-
-        updateLangButton();
     }
 
-    langToggle.addEventListener('click', () => {
-        currentLang = currentLang === 'en' ? 'es' : 'en';
-        translate();
-    });
-
-    translate();
-
-    // Health Bar Logic
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.body.scrollHeight - window.innerHeight;
-        // Avoid division by zero on very short pages
-        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        
-        if(healthBarFill) healthBarFill.style.width = scrollPercent + '%';
-        
-        if(healthBarText) {
-            const currentHP = Math.round(scrollPercent);
-            healthBarText.textContent = `HP: ${currentHP}/100`;
-        }
-    });
-
+    applyLanguage();
 });

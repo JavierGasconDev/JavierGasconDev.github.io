@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>404 — Página no encontrada | Javier Gascón Pinedo</title>
+    <link rel="icon" href="/assets/icon.PNG" type="image/png">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .error-card {
+            max-width: 560px;
+            width: 100%;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(34, 211, 238, 0.12), transparent 55%),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.15rem;
+            box-shadow: var(--shadow-card);
+        }
+        .error-code {
+            font-family: var(--font-mono);
+            font-size: clamp(3.5rem, 10vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            background: linear-gradient(120deg, var(--accent-tech), var(--accent-games));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .error-card h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .error-card p {
+            color: var(--text-secondary);
+            max-width: 40ch;
+        }
+        .error-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="error-page">
+        <div class="error-card">
+            <span class="section__kicker section__kicker--tech">ERROR // NOT_FOUND</span>
+            <div class="error-code">404</div>
+            <h1>Página no encontrada</h1>
+            <p>La ruta que buscas no existe o se ha movido durante el rediseño del portfolio.</p>
+            <div class="error-actions">
+                <a href="/" class="btn btn--primary">Volver al inicio</a>
+                <a href="/#games-projects" class="btn btn--secondary">Ver proyectos</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

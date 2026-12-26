@@ -1,196 +1,170 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Borova: The Forsaken Village - A psychological horror game developed by Javier Gascón Pinedo as a Final Degree Project.">
-    <title>Borova: The Forsaken Village</title>
-    <link rel="icon" href="../assets/icon.png" type="image/png">
+    <meta name="description" content="Borova: The Forsaken Village — Trabajo de Fin de Grado en Unreal Engine 5 (10/10) desarrollado por Javier Gascón Pinedo.">
+    <title>Borova: The Forsaken Village — Javier Gascón Pinedo</title>
+    <link rel="icon" href="../assets/icon.PNG" type="image/png">
+    <link rel="stylesheet" href="../css/tokens.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/mediaquery-index.css">
     <link rel="stylesheet" href="../css/mediaquery-project.css">
-    <script src="script_borova.js" defer></script>
+    <script src="../script/i18n.js" defer></script>
+    <script src="./script_borova.js" defer></script>
 </head>
-
 <body>
-    <div id="health-bar-container">
-        <div id="health-bar-fill"></div>
-        <div id="health-bar-text">HP: 100/100</div>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
     </div>
 
     <header class="navbar">
-        <nav>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="#contributions">Development</a></li>
-                <li><a href="../assets/resume/Javier_Gascon_Resume.pdf">Resume</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <button id="lang-toggle">Español</button>
-            </ul>
-        </nav>
-        <button class="hamburger">
-            <span class="line"></span>
-            <span class="line"></span>
-            <span class="line"></span>
-        </button>
+        <div class="navbar__inner">
+            <a href="../index.html" class="brand" aria-label="Javier Gascón Pinedo">
+                <span class="brand__dot" aria-hidden="true"></span>
+                <span>Javier Gascón</span>
+                <span class="brand__mono">// dev</span>
+            </a>
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const hamburger = document.querySelector('.hamburger');
-                const navMenu = document.querySelector('.navbar nav');
+            <nav class="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../index.html" data-lang-key="nav_home">Inicio</a></li>
+                    <li><a href="#contributions" data-lang-key="nav_dev">Desarrollo</a></li>
+                    <li><a href="#contact" data-lang-key="nav_contact">Contacto</a></li>
+                </ul>
+                <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to English">
+                    <span class="lang-toggle__active">ES</span>
+                    <span class="lang-toggle__sep">/</span>
+                    <span>EN</span>
+                </button>
+            </nav>
 
-                hamburger.addEventListener('click', function () {
-                    hamburger.classList.toggle('active');
-                    navMenu.classList.toggle('active');
-                });
-
-                // Optional: Close the menu when a link is clicked (for smoother navigation)
-                navMenu.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', function () {
-                        hamburger.classList.remove('active');
-                        navMenu.classList.remove('active');
-                    });
-                });
-            });
-        </script>
+            <button class="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
     </header>
 
-    <section id="project">
+    <main class="project-page">
         <div class="container">
-            <h1>Borova: The Forsaken Village</h1>
+            <a href="../index.html#games-projects" class="back-link" data-lang-key="back_link">← Volver a videojuegos</a>
 
-            <div class="project-overview">
-                <div class="project-info">
-                    <div class="social-icons">
-                        <a href="https://javier-gascon.itch.io/borova-the-forsaken-village" class="social-icon"><img
-                                src="../assets/icons/itchio.svg" alt="Itch.io Borova"></a>
-                        <a href="https://www.youtube.com/watch?v=WptdIfcNwV4" class="social-icon"><img
-                                src="../assets/icons/youtube.svg" alt="Youtube Borova"></a>
-                    </div>
-                    <div class="info-item">
-                        <p>Primary Role: <b>Sole Developer</b></p>
-                    </div>
+            <section class="project-hero fade-in">
+                <span class="project-hero__kicker" data-lang-key="kicker">TFG · Nota final 10/10</span>
+                <h1 data-lang-key="title">Borova: The Forsaken Village</h1>
+
+                <div class="project-meta-row">
+                    <span data-lang-html="role">Rol Principal: <b>Desarrollador Único</b></span>
+                    <span data-lang-html="engine">Motor: <b>Unreal Engine 5</b></span>
                 </div>
-                <span class="tags">
-                    <span class="tag">TFG</span>
-                    <span class="tag">Unreal Engine</span>
+
+                <div class="project-links">
+                    <a href="https://javier-gascon.itch.io/borova-the-forsaken-village" class="project-ext-btn" target="_blank" rel="noopener noreferrer">
+                        <img src="../assets/icons/itchio.svg" alt="Itch.io">
+                        <span>Itch.io</span>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=WptdIfcNwV4" class="project-ext-btn" target="_blank" rel="noopener noreferrer">
+                        <img src="../assets/icons/youtube.svg" alt="YouTube">
+                        <span>YouTube</span>
+                    </a>
+                </div>
+
+                <div class="tags">
+                    <span class="tag tag--gold">10/10</span>
+                    <span class="tag tag--games">TFG</span>
+                    <span class="tag tag--games">Unreal Engine 5</span>
                     <span class="tag">C++</span>
                     <span class="tag">Blueprints</span>
-                    <span class="tag">Psychological Horror</span>
-                    <span class="tag">Narrative Design</span>
-                </span>
+                    <span class="tag">IA</span>
+                </div>
 
-                <p class="project-description">
-                    <b>Borova: The Forsaken Village</b> is my Final Degree Project, a first-person psychological horror
-                    and mystery game developed using Unreal Engine, which received a final grade of <b>10/10</b>. The
-                    game focuses on exploration, environmental storytelling, and unraveling a dark narrative within an
-                    isolated and unsettling village. Players navigate the eerie landscapes of Borova, piecing together
-                    clues and facing psychological challenges to uncover the village's hidden secrets and the fate of
-                    its forsaken inhabitants.
+                <p class="project-description" data-lang-html="desc_1">
+                    <b>Borova: The Forsaken Village</b> es mi Trabajo de Fin de Grado, un videojuego de exploración y terror psicológico en primera persona desarrollado en Unreal Engine 5 que obtuvo una calificación final de <b>10/10</b>. Se centra en la narrativa ambiental, la resolución de puzles y la creación de una atmósfera inquietante dentro de un pueblo aislado.
                 </p>
 
-                <p class="project-description">
-                    Developed entirely in <b>Unreal Engine 5</b>.
+                <p class="project-description" data-lang-html="desc_2">
+                    Desarrollado íntegramente en <b>Unreal Engine 5</b> combinando <b>C++</b> para la base de sistemas y <b>Blueprints</b> para las interacciones de escena.
                 </p>
 
                 <div class="video-wrapper">
-                    <iframe width="1119" height="630"
-                        src="https://www.youtube.com/embed/WptdIfcNwV4?si=j_xXC1avxWsZpL7o" title="YouTube video player"
-                        frameborder="0"
+                    <iframe
+                        src="https://www.youtube.com/embed/WptdIfcNwV4?si=j_xXC1avxWsZpL7o"
+                        title="Tráiler de Borova: The Forsaken Village"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <section class="contributions-section" id="contributions">
+                <h2 data-lang-key="section_core">Trabajo principal del desarrollo</h2>
+
+                <div class="contributions">
+                    <article class="contribution-item fade-in">
+                        <h3 data-lang-key="c1_title">Mecánicas principales e integración narrativa</h3>
+                        <div class="tags">
+                            <span class="tag tag--games">Unreal Engine 5</span>
+                            <span class="tag">C++</span>
+                            <span class="tag">Blueprints</span>
+                            <span class="tag">Gameplay</span>
+                        </div>
+                        <p data-lang-key="c1_intro">Como desarrollador único del proyecto, diseñé e implementé todas las mecánicas principales que definen la experiencia del jugador:</p>
+                        <ul>
+                            <li data-lang-html="c1_b1"><b>Movimiento e interacción:</b> Controles fluidos en primera persona, sistema de interacción con objetos y mecánicas de puzles combinando C++ y Blueprints.</li>
+                            <li data-lang-html="c1_b2"><b>IA enemiga y comportamiento:</b> Inteligencia artificial capaz de detectar, perseguir y atacar al jugador mediante estados y lógica de decisión orientada al gameplay.</li>
+                            <li data-lang-html="c1_b3"><b>Sistemas de narrativa:</b> Narrativa ambiental, notas, documentos interactuables y control del flujo narrativo ligado a la progresión.</li>
+                            <li data-lang-html="c1_b4"><b>Inventario y objetos:</b> Sistema funcional para recoger y utilizar objetos clave en la resolución de puzles.</li>
+                        </ul>
+                        <p data-lang-key="c1_outro">El objetivo central fue integrar la jugabilidad de forma natural con la narrativa y la tensión psicológica.</p>
+                        <img src="../assets/projects/borova/gameplay.webp" alt="Mecánicas principales en Borova: The Forsaken Village" loading="lazy">
+                    </article>
+
+                    <article class="contribution-item fade-in">
+                        <h3 data-lang-key="c2_title">Atmósfera de terror psicológico y puzles</h3>
+                        <div class="tags">
+                            <span class="tag tag--games">Blueprints</span>
+                            <span class="tag">Diseño de puzles</span>
+                            <span class="tag">Audio</span>
+                            <span class="tag">Atmósfera</span>
+                        </div>
+                        <p data-lang-key="c2_intro">Para sostener la experiencia de terror psicológico diseñé e integré distintos sistemas y técnicas:</p>
+                        <ul>
+                            <li data-lang-html="c2_b1"><b>Integración de puzles:</b> Desafíos temáticos conectados con la exploración y las pistas del entorno.</li>
+                            <li data-lang-html="c2_b2"><b>Diseño sonoro atmosférico:</b> Implementación en el sistema de audio de Unreal Engine para reforzar tensión e inquietud.</li>
+                            <li data-lang-html="c2_b3"><b>Técnicas visuales sutiles:</b> Cambios ambientales y efectos progresivos frente al abuso de sustos directos.</li>
+                        </ul>
+                        <p data-lang-key="c2_outro">El enfoque buscó construir una tensión constante centrada en la exploración y el misterio.</p>
+                        <img src="../assets/projects/borova/horror.webp" alt="Elementos de horror psicológico en Borova" loading="lazy">
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-card fade-in">
+                <span class="section__kicker section__kicker--neutral" data-lang-key="contact_kicker">Contacto</span>
+                <h2 data-lang-key="contact_title">¿Hablamos?</h2>
+                <p class="contact-card__text" data-lang-key="contact_text">Puedes escribirme directamente por correo electrónico a:</p>
+                <div class="contact-email-row">
+                    <a class="contact-card__email" href="mailto:javier.gascon.14@gmail.com">javier.gascon.14@gmail.com</a>
+                    <button type="button" class="copy-email-btn" data-email="javier.gascon.14@gmail.com" data-lang-key="copy_email">Copiar correo</button>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/javier-gascon-pinedo/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <img src="../assets/icons/linkedin-white.svg" alt="LinkedIn">
+                    </a>
                 </div>
             </div>
-
-            <h2>Core Development Work</h2>
-            <div class="contributions" id="contributions">
-                <div class="contribution-item">
-                    <h3>Core Gameplay Mechanics & Narrative Integration</h3>
-                    <span class="tags">
-                        <span class="tag">Unreal Engine</span>
-                        <span class="tag">C++</span>
-                        <span class="tag">Blueprints</span>
-                        <span class="tag">Gameplay Programming</span>
-                        <span class="tag">Narrative Design</span>
-                    </span>
-                    <p>
-                        As the sole developer of Borova, I was responsible for the complete design and implementation of
-                        the core gameplay mechanics that define the player experience, including:
-                    </p>
-                    <ul>
-                        <li> <b>Player Movement and Interaction:</b> Implementing smooth first-person controls, object
-                            interaction systems, and puzzle mechanics using both C++ for foundational elements and
-                            Blueprints for specific in-world interactions.</li>
-                        <li> <b>Enemy AI Design and Gameplay Behavior:</b> Designing and programming enemy artificial
-                            intelligence capable of detecting, pursuing, and attacking the player, using state-based
-                            behaviors and gameplay-driven decision logic.</li>
-                        <li> <b>Narrative Delivery Systems:</b> Developing systems for delivering the game's narrative
-                            through environmental storytelling, interactable notes and documents, and potential dialogue
-                            sequences. This included managing the flow of information and ensuring it aligns with the
-                            player's progression.</li>
-                        <li> <b>Inventory and Item Management:</b> Creating a functional inventory system that allows
-                            players to collect and utilize key items to solve puzzles and progress through the game.
-                        </li>
-                    </ul>
-                    <p>
-                        A key focus was ensuring that the gameplay mechanics seamlessly integrated with the narrative,
-                        enhancing the sense of mystery and psychological tension.
-                    </p>
-                    <img src="../assets/projects/borova/gameplay.png" alt="Core Gameplay Mechanics" />
-                </div>
-
-                <div class="contribution-item">
-                    <h3>Psychological Horror Elements & Puzzles</h3>
-                    <span class="tags">
-                        <span class="tag">Unreal Engine</span>
-                        <span class="tag">Blueprints</span>
-                        <span class="tag">Puzzle Design</span>
-                        <span class="tag">Psychological Horror</span>
-                    </span>
-                    <p>
-                        To achieve the desired psychological horror experience, I designed and implemented various
-                        elements, including:
-                    </p>
-                    <ul>
-                        <li> <b>Puzzle Integration:</b> Creating puzzles that are not only challenging but also
-                            thematically relevant to the game's narrative, often requiring players to piece together
-                            information gathered through exploration.</li>
-                        <li> <b>Atmospheric Sound Design Implementation:</b> Working with sound assets and Unreal
-                            Engine's audio system to create a chilling soundscape that enhances tension and unease.
-                            (Note: Sound assets themselves might have been sourced or created by others, but
-                            implementation within the engine was a key contribution).</li>
-                        <li> <b>Visual and Subtle Horror Techniques:</b> Utilizing visual cues, environmental changes,
-                            and subtle effects to create a sense of unease and psychological tension without relying
-                            solely on jump scares.</li>
-                    </ul>
-                    <p>
-                        The focus was on creating a sustained atmosphere of dread and suspense, engaging the player's
-                        mind and making them question the reality of the game world.
-                    </p>
-                    <img src="../assets/projects/borova/horror.png" alt="Psychological Horror Elements" />
-                </div>
-            </div>
+            <footer class="footer-bottom">
+                <span data-lang-key="footer_copy">© 2026 Javier Gascón Pinedo. Todos los derechos reservados.</span>
+                <span>Borova · Unreal Engine 5</span>
+            </footer>
         </div>
-
-    </section>
-
-    <section id="contact">
-        <h2 id="contact-title">Contact</h2>
-        <p class="contact-text">
-            You can reach me via email at:
-            <a href="mailto:javier.gascon.14@gmail.com">javier.gascon.14@gmail.com</a>
-        </p>
-        <div class="social-icons">
-            <a href="https://www.linkedin.com/in/javier-gascon-pinedo/" class="social-icon" target="_blank"
-                rel="noopener noreferrer">
-                <img src="../assets/icons/linkedin-white.svg" alt="LinkedIn">
-            </a>
-        </div>
-        <p class="copyright">
-            &copy; 2025 Javier Gascón Pinedo. All rights reserved.
-        </p>
     </section>
 </body>
-
 </html>

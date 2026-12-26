@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Core surfaces — Dark Engineering Studio */
+    --bg: #09090b;
+    --bg-elevated: #0f0f13;
+    --surface: #111116;
+    --surface-hover: #17171e;
+    --surface-glass: rgba(9, 9, 11, 0.78);
+
+    /* Borders */
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    /* Typography colors */
+    --text: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    /* Accents */
+    --accent-tech: #22d3ee;
+    --accent-tech-soft: rgba(34, 211, 238, 0.12);
+    --accent-tech-border: rgba(34, 211, 238, 0.35);
+
+    --accent-games: #a78bfa;
+    --accent-games-soft: rgba(167, 139, 250, 0.12);
+    --accent-games-border: rgba(167, 139, 250, 0.35);
+
+    --accent-gold: #f59e0b;
+    --accent-gold-soft: rgba(245, 158, 11, 0.14);
+    --accent-gold-border: rgba(245, 158, 11, 0.4);
+
+    /* Fonts */
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Geometry & motion */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+    --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+    --shadow-tech: 0 24px 60px -24px rgba(34, 211, 238, 0.22);
+    --shadow-games: 0 24px 60px -24px rgba(167, 139, 250, 0.22);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Layout */
+    --container: 1180px;
+    --nav-height: 72px;
+}

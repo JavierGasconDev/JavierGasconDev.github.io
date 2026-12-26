@@ -1,0 +1,126 @@
+/* Shared language persistence & UI helpers (Spanish default) */
+(function () {
+    const STORAGE_KEY = 'portfolio_lang';
+    const DEFAULT_LANG = 'es';
+
+    function getLang() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved === 'en' || saved === 'es' ? saved : DEFAULT_LANG;
+        } catch (e) {
+            return DEFAULT_LANG;
+        }
+    }
+
+    function setLang(lang) {
+        const normalized = lang === 'en' ? 'en' : 'es';
+        try {
+            localStorage.setItem(STORAGE_KEY, normalized);
+        } catch (e) {
+            // Ignore storage errors in restricted environments
+        }
+        document.documentElement.lang = normalized;
+        return normalized;
+    }
+
+    function renderToggleButton(btn, lang) {
+        if (!btn) return;
+        btn.setAttribute('aria-label', lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a español');
+        btn.innerHTML =
+            `<span class="${lang === 'es' ? 'lang-toggle__active' : ''}">ES</span>` +
+            `<span class="lang-toggle__sep">/</span>` +
+            `<span class="${lang === 'en' ? 'lang-toggle__active' : ''}">EN</span>`;
+    }
+
+    function initSharedUI() {
+        // Scroll progress bar
+        const progressBar = document.getElementById('scroll-progress-bar');
+        const navbar = document.querySelector('.navbar');
+
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+            if (progressBar) {
+                progressBar.style.width = `${pct}%`;
+            }
+            if (navbar) {
+                navbar.classList.toggle('scrolled', scrollTop > 16);
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        // Mobile navigation menu
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('active');
+                hamburger.classList.toggle('active', isOpen);
+                hamburger.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        // Copy email button
+        document.querySelectorAll('.copy-email-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const email = btn.getAttribute('data-email') || '';
+                if (!email) return;
+                try {
+                    await navigator.clipboard.writeText(email);
+                } catch (e) {
+                    const temp = document.createElement('input');
+                    temp.value = email;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                }
+                const lang = getLang();
+                const original = lang === 'en' ? 'Copy email' : 'Copiar correo';
+                btn.textContent = lang === 'en' ? 'Copied!' : '¡Copiado!';
+                btn.classList.add('copied');
+                window.clearTimeout(btn._copyTimer);
+                btn._copyTimer = window.setTimeout(() => {
+                    btn.textContent = original;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        });
+
+        // Scroll reveal animations
+        const faders = document.querySelectorAll('.fade-in');
+        if ('IntersectionObserver' in window) {
+            const fadeObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('appear');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+            faders.forEach(el => fadeObserver.observe(el));
+        } else {
+            faders.forEach(el => el.classList.add('appear'));
+        }
+    }
+
+    window.PortfolioI18n = {
+        getLang,
+        setLang,
+        renderToggleButton,
+        initSharedUI
+    };
+})();

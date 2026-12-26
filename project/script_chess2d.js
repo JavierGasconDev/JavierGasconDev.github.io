@@ -1,174 +1,102 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const langToggle = document.getElementById('lang-toggle');
-    const navLinks = document.querySelectorAll('.navbar nav a');
-    const healthBarFill = document.getElementById('health-bar-fill');
-    const healthBarText = document.getElementById('health-bar-text');
+    const i18n = window.PortfolioI18n;
+    i18n.initSharedUI();
 
-    let currentLang = 'en';
+    const langToggle = document.getElementById('lang-toggle');
 
     const texts = {
-        en: {
-            nav: ['Home', 'Development', 'Resume', 'Contact'],
-            title: 'Chess 2D Mobile',
-            projectInfo: [
-                'Primary Focus: <b>Mobile UI/UX & WebGL Deployment</b>'
-            ],
-            description: [
-                'Play this beautiful 2D Chess game, designed specifically for mobile devices, directly in your browser. This project showcases standard chess rules, board state evaluations, clean user interface animations, and a seamless mobile WebGL deployment.',
-                'The gameplay has been fully optimized to work on touch screens, featuring responsive canvas resizing and light resource consumption.'
-            ],
-            sections: {
-                core: 'Core Features',
-                contact: 'Contact'
-            },
-            contact: 'You can reach me via email at: <a href="mailto:javier.gascon.14@gmail.com">javier.gascon.14@gmail.com</a>',
-            contributions: [
-                {
-                    title: 'Gameplay & Chess Rules Engine',
-                    intro: 'Implemented core chess mechanics and validation systems including:',
-                    bullets: [
-                        '<b>Move Validation:</b> Accurate logic for all classic pieces (pawns, knights, bishops, rooks, queens, kings).',
-                        '<b>Special Rules:</b> Support for castling, en passant, and pawn promotion.',
-                        '<b>Game Loop:</b> Turn-based system with detection for check, checkmate, and stalemate.'
-                    ],
-                    outro: 'The rules engine is designed to be robust, preventing invalid board configurations.'
-                },
-                {
-                    title: 'Mobile UI/UX Design',
-                    intro: 'Focused on creating a smooth and pleasant experience for touch devices:',
-                    bullets: [
-                        '<b>Responsive Layout:</b> The game canvas automatically adapts to vertical orientations typical of mobile screens.',
-                        '<b>Touch Inputs:</b> Drag-and-drop mechanics optimized for precise touch screen control.',
-                        '<b>Minimalist Aesthetics:</b> Clean visual design that minimizes distractions and enhances readability of the board.'
-                    ],
-                    outro: 'This ensures the game remains highly playable on all screen sizes.'
-                }
-            ]
-        },
         es: {
-            nav: ['Inicio', 'Trabajo', 'Currículum', 'Contacto'],
+            page_title: 'Ajedrez 2D Móvil — Javier Gascón Pinedo',
+            nav_home: 'Inicio',
+            nav_dev: 'Desarrollo',
+            nav_contact: 'Contacto',
+            back_link: '← Volver a videojuegos',
+            kicker: 'Unity · Jugable en WebGL',
             title: 'Ajedrez 2D Móvil',
-            projectInfo: [
-                'Foco Principal: <b>UI/UX Móvil y Despliegue WebGL</b>'
-            ],
-            description: [
-                'Juega a este hermoso juego de Ajedrez 2D, diseñado específicamente para dispositivos móviles, directamente en tu navegador. Este proyecto destaca las reglas estándar del ajedrez, la evaluación del estado del tablero, animaciones limpias de la interfaz de usuario y un despliegue WebGL fluido.',
-                'La experiencia de juego se ha optimizado por completo para pantallas táctiles, con un redimensionamiento responsivo del canvas y bajo consumo de recursos.'
-            ],
-            sections: {
-                core: 'Características Principales',
-                contact: 'Contacto'
-            },
-            contact: 'Puedes contactarme vía email en: <a href="mailto:javier.gascon.14@gmail.com">javier.gascon.14@gmail.com</a>',
-            contributions: [
-                {
-                    title: 'Motor de Reglas y Gameplay',
-                    intro: 'Implementación de las mecánicas centrales y sistemas de validación del ajedrez:',
-                    bullets: [
-                        '<b>Validación de Movimientos:</b> Lógica precisa para todas las piezas clásicas (peones, caballos, alfiles, torres, reinas, reyes).',
-                        '<b>Reglas Especiales:</b> Soporte para enroque, captura al paso (en passant) y coronación del peón.',
-                        '<b>Bucle de Juego:</b> Sistema por turnos con detección de jaque, jaque mate y tablas.'
-                    ],
-                    outro: 'El motor de reglas está diseñado para ser robusto y evitar estados inválidos en el tablero.'
-                },
-                {
-                    title: 'Diseño de Interfaz Móvil (UI/UX)',
-                    intro: 'Centrado en crear una experiencia fluida y agradable para dispositivos táctiles:',
-                    bullets: [
-                        '<b>Diseño Responsivo:</b> El canvas del juego se adapta automáticamente a las orientaciones verticales típicas de las pantallas móviles.',
-                        '<b>Controles Táctiles:</b> Mecánicas de arrastrar y soltar optimizadas para una entrada táctil precisa.',
-                        '<b>Estética Minimalista:</b> Diseño visual limpio que reduce distracciones y mejora la legibilidad del tablero.'
-                    ],
-                    outro: 'Esto garantiza que el juego sea perfectamente jugable en cualquier tamaño de pantalla.'
-                }
-            ]
+            focus: 'Foco Principal: <b>UI/UX Móvil y Despliegue WebGL</b>',
+            engine: 'Motor: <b>Unity · C#</b>',
+            desc_1: 'Juega a este ajedrez 2D diseñado específicamente para dispositivos móviles directamente en tu navegador. El proyecto implementa las reglas oficiales del ajedrez, evaluación de estado del tablero, interfaz limpia y despliegue WebGL optimizado.',
+            desc_2: 'Toda la experiencia está pensada para pantallas táctiles, con redimensionamiento responsivo del canvas y bajo consumo de recursos.',
+            play_tip: 'Consejo: juega con gestos táctiles o arrastrando con el ratón.',
+            section_core: 'Características principales',
+            c1_title: 'Motor de reglas y gameplay',
+            c1_intro: 'Implementación de las mecánicas centrales y sistemas de validación del ajedrez:',
+            c1_b1: '<b>Validación de movimientos:</b> Lógica precisa para todas las piezas clásicas (peones, caballos, alfiles, torres, reinas y reyes).',
+            c1_b2: '<b>Reglas especiales:</b> Soporte para enroque, captura al paso (en passant) y coronación del peón.',
+            c1_b3: '<b>Bucle de juego:</b> Sistema por turnos con detección de jaque, jaque mate y tablas.',
+            c1_outro: 'El motor de reglas está diseñado para evitar estados inválidos en el tablero.',
+            c2_title: 'Diseño de interfaz móvil (UI/UX)',
+            c2_intro: 'Centrado en ofrecer una experiencia fluida y cómoda en dispositivos táctiles:',
+            c2_b1: '<b>Diseño responsivo:</b> El canvas se adapta automáticamente a orientaciones verticales típicas de móvil.',
+            c2_b2: '<b>Controles táctiles:</b> Mecánicas de arrastrar y soltar optimizadas para una entrada precisa.',
+            c2_b3: '<b>Estética limpia:</b> Diseño visual minimalista que mejora la legibilidad del tablero.',
+            c2_outro: 'Esto garantiza una buena jugabilidad en pantallas de distintos tamaños.',
+            contact_kicker: 'Contacto',
+            contact_title: '¿Hablamos?',
+            contact_text: 'Puedes escribirme directamente por correo electrónico a:',
+            copy_email: 'Copiar correo',
+            footer_copy: '© 2026 Javier Gascón Pinedo. Todos los derechos reservados.'
+        },
+        en: {
+            page_title: 'Chess 2D Mobile — Javier Gascón Pinedo',
+            nav_home: 'Home',
+            nav_dev: 'Development',
+            nav_contact: 'Contact',
+            back_link: '← Back to games',
+            kicker: 'Unity · Playable WebGL',
+            title: 'Chess 2D Mobile',
+            focus: 'Primary Focus: <b>Mobile UI/UX & WebGL Deployment</b>',
+            engine: 'Engine: <b>Unity · C#</b>',
+            desc_1: 'Play this 2D Chess game designed specifically for mobile devices right in your browser. The project implements standard chess rules, board state evaluation, clean UI, and an optimized WebGL deployment.',
+            desc_2: 'The entire experience is tailored for touch screens with responsive canvas scaling and light resource consumption.',
+            play_tip: 'Tip: play using touch gestures or mouse drag-and-drop.',
+            section_core: 'Core Features',
+            c1_title: 'Gameplay & Chess Rules Engine',
+            c1_intro: 'Implemented core chess mechanics and validation systems including:',
+            c1_b1: '<b>Move Validation:</b> Accurate logic for all classic pieces (pawns, knights, bishops, rooks, queens, and kings).',
+            c1_b2: '<b>Special Rules:</b> Support for castling, en passant, and pawn promotion.',
+            c1_b3: '<b>Game Loop:</b> Turn-based system with detection for check, checkmate, and stalemate.',
+            c1_outro: 'The rules engine is designed to be robust and prevent invalid board states.',
+            c2_title: 'Mobile UI/UX Design',
+            c2_intro: 'Focused on creating a smooth and pleasant experience for touch devices:',
+            c2_b1: '<b>Responsive Layout:</b> The game canvas automatically adapts to vertical mobile orientations.',
+            c2_b2: '<b>Touch Inputs:</b> Drag-and-drop mechanics optimized for precise touch control.',
+            c2_b3: '<b>Minimalist Aesthetics:</b> Clean visual design that enhances board readability.',
+            c2_outro: 'This ensures the game remains highly playable across screen sizes.',
+            contact_kicker: 'Contact',
+            contact_title: 'Let’s talk',
+            contact_text: 'You can reach me directly via email at:',
+            copy_email: 'Copy email',
+            footer_copy: '© 2026 Javier Gascón Pinedo. All rights reserved.'
         }
     };
 
-    function updateLangButton() {
-        langToggle.textContent = currentLang === 'en' ? 'Español' : 'English';
+    let currentLang = i18n.getLang();
+
+    function applyLanguage() {
+        const dict = texts[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-lang-key]').forEach(el => {
+            const key = el.getAttribute('data-lang-key');
+            if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-lang-html]').forEach(el => {
+            const key = el.getAttribute('data-lang-html');
+            if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        i18n.renderToggleButton(langToggle, currentLang);
     }
 
-    function translate() {
-        // NAV
-        navLinks.forEach((link, i) => {
-            if (texts[currentLang].nav[i]) link.textContent = texts[currentLang].nav[i];
+    if (langToggle) {
+        langToggle.addEventListener('click', () => {
+            currentLang = i18n.setLang(currentLang === 'es' ? 'en' : 'es');
+            applyLanguage();
         });
-
-        // TITLE
-        document.querySelector('#project h1').textContent = texts[currentLang].title;
-        document.title = texts[currentLang].title;
-
-        // PROJECT INFO
-        const infoItems = document.querySelectorAll('.info-item p');
-        infoItems.forEach((p, i) => {
-            p.innerHTML = texts[currentLang].projectInfo[i];
-        });
-
-        // DESCRIPTION
-        document.querySelectorAll('.project-description').forEach((p, i) => {
-            if (texts[currentLang].description[i]) p.innerHTML = texts[currentLang].description[i];
-        });
-
-        // CONTACT
-        document.querySelector('.contact-text').innerHTML = texts[currentLang].contact;
-
-        // SECTION TITLES
-        document.querySelector('#project h2').textContent = texts[currentLang].sections.core;
-        document.querySelector('#contact h2').textContent = texts[currentLang].sections.contact;
-
-        // CONTRIBUTIONS
-        document.querySelectorAll('.contribution-item').forEach((item, i) => {
-            const data = texts[currentLang].contributions[i];
-            item.querySelector('h3').textContent = data.title;
-            item.querySelector('p').textContent = data.intro;
-
-            const lis = item.querySelectorAll('ul li');
-            lis.forEach((li, index) => {
-                if(data.bullets[index]) li.innerHTML = data.bullets[index];
-            });
-
-            const paragraphs = item.querySelectorAll('p');
-            if (data.outro && paragraphs[1]) {
-                paragraphs[1].textContent = data.outro;
-            }
-        });
-
-        updateLangButton();
     }
 
-    langToggle.addEventListener('click', () => {
-        currentLang = currentLang === 'en' ? 'es' : 'en';
-        translate();
-    });
-
-    translate();
-
-    // Animations logic
-    const faders = document.querySelectorAll('.fade-in');
-    const fadeObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('appear');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
-
-    faders.forEach(fader => {
-        fadeObserver.observe(fader);
-    });
-
-    // Health Bar Logic
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.body.scrollHeight - window.innerHeight;
-        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        
-        if(healthBarFill) healthBarFill.style.width = scrollPercent + '%';
-        if(healthBarText) {
-            const currentHP = Math.round(scrollPercent);
-            healthBarText.textContent = `HP: ${currentHP}/100`;
-        }
-    });
+    applyLanguage();
 });
