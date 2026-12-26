@@ -10,6 +10,16 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .bento-grid .bento-card,
+    .bento-grid .bento-card:nth-child(4),
+    .bento-grid .bento-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .trajectory-grid {
+        grid-template-columns: 1fr;
+    }
+
     .project-card {
         grid-template-columns: 1fr;
     }

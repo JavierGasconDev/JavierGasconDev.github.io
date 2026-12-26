@@ -59,19 +59,18 @@ COMBINACION RECOMENDADA
 
 MEJORAS PARA HACER EL PORTFOLIO MAS PROFESIONAL
 ------------------------------------------------
+Estado: [x] Hecho | [-] Descartado | [ ] Pendiente
 
-1. Seccion "Sobre mi" + formacion y trayectoria
-   - Anadir un bloque breve con tu Grado en Ingenieria Multimedia, que tipo
-     de puesto buscas (Software / Multimedia / Gameplay / Tools), ubicacion
-     o modalidad (remoto, hibrido, presencial) y opcionalmente una foto
-     profesional.
+[x] 1. Seccion "Sobre mi" + formacion y trayectoria
+   - Anadida seccion de Experiencia (HOLOGRAMN), Formacion (Master y Grado UA),
+     idiomas certificados (B2 Cambridge, C1 Valenciano) y stack completo del CV.
 
-2. Enlaces de codigo y demos verificables
+[ ] 2. Enlaces de codigo y demos verificables
    - Anadir un icono directo a tu perfil de GitHub en navbar/footer y
      botones de "Ver codigo" + "Demo en vivo" en cada tarjeta. Los
      reclutadores tecnicos valoran poder leer tu codigo.
 
-3. Caso de estudio real (Problema -> Arquitectura -> Retos -> Resultado)
+[ ] 3. Caso de estudio real (Problema -> Arquitectura -> Retos -> Resultado)
    - En borova.html y chess2d.html anadir:
      * Un pequeno diagrama de arquitectura o flujo tecnico.
      * Un bloque de "Reto tecnico y solucion" (que fallo hubo, que
@@ -79,24 +78,22 @@ MEJORAS PARA HACER EL PORTFOLIO MAS PROFESIONAL
      * Un fragmento corto de codigo real o metricas concretas (FPS,
        memoria, tiempo de carga).
 
-4. CV separado en espanol y en ingles
-   - Actualmente ambos idiomas apuntan al mismo PDF
-     (assets/resume/Javier_Gascon_Resume.pdf). Tener CV_ES.pdf y CV_EN.pdf
-     y cambiar el enlace automaticamente al pulsar ES / EN.
+[-] 4. CV separado en espanol y en ingles
+   - Descartado: se eliminan los enlaces de CV de la web para enviarlo
+     personalizado segun cada oferta.
 
-5. SEO, Open Graph y vista previa al compartir el enlace
+[ ] 5. SEO, Open Graph y vista previa al compartir el enlace
    - Anadir meta tags og:title, og:description, og:image y twitter:card en
      index.html para que al compartir el enlace en LinkedIn, Discord o
      WhatsApp aparezca una tarjeta de vista previa elegante.
 
-6. Optimizacion de imagenes y peso
-   - Las portadas actuales son .png grandes (por ejemplo borova.png pesa
-     ~1.7 MB y gameplay.png ~2.8 MB). Pasarlas a WebP reducira el peso un
-     70-85% y acelerara la carga en movil.
+[x] 6. Optimizacion de imagenes y peso
+   - Convertidas a WebP las imagenes activas (de ~6,56 MB a ~280 KB,
+     -95,7% de peso) y actualizadas las referencias en el HTML.
 
-7. Micro-detalles de confianza
-   - Boton de "Copiar correo" junto al mailto: con aviso breve "Copiado".
-   - Pagina 404 personalizada en GitHub Pages (404.html) con la misma
-     estetica oscura.
-   - Analitica ligera sin cookies (Cloudflare Web Analytics o Plausible)
-     para ver que proyectos reciben mas visitas.
+[x] 7. Micro-detalles de confianza
+   - [x] Boton de "Copiar correo" junto al mailto: con aviso breve "Copiado".
+   - [x] Pagina 404 personalizada en GitHub Pages (404.html) con la misma
+         estetica oscura.
+   - [ ] Analitica ligera sin cookies (Cloudflare Web Analytics o Plausible)
+         para ver que proyectos reciben mas visitas (opcional, requiere cuenta).
