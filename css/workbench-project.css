@@ -1,0 +1,29 @@
+.workbench-page .workbench-figure {
+    width: 100%;
+    max-width: 900px;
+    margin: 0.5rem 0 0;
+}
+.workbench-figure .project-cover-frame {
+    max-width: none;
+    margin: 0;
+    border-color: rgba(167, 139, 250, 0.35);
+}
+.workbench-figure figcaption {
+    margin-top: 0.65rem;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+.workbench-command {
+    margin: 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #09090f;
+    color: var(--accent-tech);
+    overflow-x: auto;
+}
+.workbench-page .project-ext-btn:hover {
+    border-color: var(--accent-tech-border);
+    background: var(--accent-tech-soft);
+}

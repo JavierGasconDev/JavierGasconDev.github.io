@@ -277,32 +277,33 @@
                         <h2 class="section__title" data-lang-key="tech_title">Software</h2>
                     </div>
                     <p class="section__desc" data-lang-key="tech_desc">
-                        Espacio reservado para proyectos de software, sistemas multimedia, robótica e investigación aplicada. Próximamente documentados.
+                        Proyectos de software y gráficos interactivos con arquitectura, funcionalidades y demos documentadas.
                     </p>
                 </div>
 
                 <div class="tech-grid">
-                    <!-- Default Placeholder 01 -->
-                    <article class="tech-card tech-card--placeholder fade-in">
-                        <div class="tech-card__visual">
-                            <span class="tech-card__slot-id">TECH // 01</span>
-                            <span class="tech-card__status" data-lang-key="tech_status">Próximamente</span>
-                        </div>
-                        <div class="tech-card__body">
-                            <h3 data-lang-key="tech_01_title">Proyecto Tecnológico 01</h3>
-                            <p data-lang-key="tech_01_desc">
-                                Espacio reservado para el primer proyecto tecnológico. Aquí se documentarán arquitectura, retos técnicos, stack utilizado y resultados.
-                            </p>
-                        </div>
-                        <div class="tech-card__footer">
-                            <div class="tags">
-                                <span class="tag tag--tech" data-lang-key="tech_01_tag_1">Software</span>
-                                <span class="tag tag--tech" data-lang-key="tech_01_tag_2">Sistemas</span>
-                                <span class="tag" data-lang-key="tech_01_tag_3">Por completar</span>
+                    <!-- TECH 01: Workbench -->
+                    <a href="./project/workbench.html" class="project-link fade-in" id="proj-workbench">
+                        <article class="tech-card">
+                            <div class="tech-card__visual tech-card__visual--image">
+                                <span class="tech-card__overlay-badge">TECH // 01</span>
+                                <img src="./assets/projects/workbench/cover.svg" alt="Workbench, espacio de trabajo personal" class="tech-card__cover" loading="lazy">
                             </div>
-                            <span class="brand__mono" data-lang-key="tech_card_hint">En preparación · Editable</span>
-                        </div>
-                    </article>
+                            <div class="tech-card__body">
+                                <h3>Workbench</h3>
+                                <p data-lang-key="tech_01_desc">Espacio de trabajo personal con proyectos, tablero Kanban, notas, recursos y objetivos. API REST con Spring Boot y persistencia en H2.</p>
+                            </div>
+                            <div class="tech-card__footer">
+                                <div class="tags">
+                                    <span class="tag tag--tech">Java 21</span>
+                                    <span class="tag tag--tech">Spring Boot</span>
+                                    <span class="tag">JPA</span>
+                                    <span class="tag">H2</span>
+                                </div>
+                                <span class="tech-card__cta"><span data-lang-key="tech_01_cta">Ver proyecto</span> <span aria-hidden="true">→</span></span>
+                            </div>
+                        </article>
+                    </a>
 
                     <!-- TECH 02: Nexus -->
                     <a href="./project/nexusgames.html" class="project-link fade-in" id="proj-nexus">
@@ -340,13 +341,13 @@
                             </div>
                             <div class="tech-card__body">
                                 <h3>Solar System Explorer</h3>
-                                <p data-lang-key="tech_03_desc">Explorador interactivo del sistema solar con órbitas animadas, cámara orbital y superficies planetarias procedurales, ejecutado directamente en el navegador.</p>
+                                <p data-lang-key="tech_03_desc">Explorador 3D del sistema solar con Three.js, texturas planetarias, iluminación dinámica y viajes de cámara entre planetas.</p>
                             </div>
                             <div class="tech-card__footer">
                                 <div class="tags">
-                                    <span class="tag tag--tech">JavaScript</span>
-                                    <span class="tag tag--tech">Canvas 2D</span>
-                                    <span class="tag">Proyección 3D</span>
+                                    <span class="tag tag--tech">Three.js</span>
+                                    <span class="tag tag--tech">TypeScript</span>
+                                    <span class="tag">WebGL</span>
                                 </div>
                                 <span class="tech-card__cta"><span data-lang-key="tech_03_cta">Abrir demo</span> <span aria-hidden="true">→</span></span>
                             </div>

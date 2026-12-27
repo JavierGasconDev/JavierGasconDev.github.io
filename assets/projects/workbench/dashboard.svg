@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-label="Recreación del panel de Workbench">
+<defs>
+ <linearGradient id="hero" x2="1" y2="1"><stop stop-color="#49309b"/><stop offset="1" stop-color="#8766e3"/></linearGradient>
+ <linearGradient id="art" x2="1" y2="1"><stop stop-color="#f6efff"/><stop offset="1" stop-color="#c1afff"/></linearGradient>
+ <filter id="shadow" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#211644" flood-opacity=".12"/></filter>
+</defs>
+<rect width="1100" height="620" fill="#f4f3f9"/>
+<rect width="205" height="620" fill="#19192e"/>
+<rect x="17" y="20" width="36" height="36" rx="11" fill="#7957e8"/>
+<g font-family="system-ui,Segoe UI,sans-serif">
+ <g fill="#fff" font-weight="700"><text x="25" y="44" font-size="21">W</text><text x="63" y="39" font-size="19">Workbench</text></g>
+ <text x="63" y="52" font-size="8" letter-spacing="2" fill="#aaa2c9">PERSONAL SPACE</text>
+ <path d="M17 72h171" stroke="#39364f"/>
+ <text x="20" y="99" fill="#a6a0bf" font-size="9" letter-spacing="1.5">ESPACIO DE TRABAJO</text>
+ <rect x="12" y="112" width="181" height="33" rx="8" fill="#3c315e"/>
+ <rect x="12" y="120" width="3" height="17" rx="2" fill="#a88cff"/>
+ <g fill="#e8e4f7" font-size="13">
+  <text x="47" y="134">Resumen</text><text x="47" y="169">Proyectos</text><text x="47" y="204">Tablero</text>
+  <text x="47" y="239">Notas</text><text x="47" y="274">Recursos</text><text x="47" y="309">Objetivos</text><text x="47" y="344">Actividad</text>
+ </g>
+ <g fill="none" stroke="#aaa0cf" stroke-width="1.6" stroke-linejoin="round"><rect x="23" y="121" width="7" height="7" rx="1"/><rect x="32" y="121" width="7" height="7" rx="1"/><rect x="23" y="130" width="7" height="7" rx="1"/><rect x="32" y="130" width="7" height="7" rx="1"/>
+ <path d="M23 157h7l3 3h7v10H23zM23 190h17v15H23zM29 190v15m6-15v15M24 226h14v16H24zM24 261h15m-15 5h15m-15 5h10"/>
+ <circle cx="31" cy="301" r="8"/><circle cx="31" cy="301" r="4"/><path d="M22 338h5l3-6 4 12 3-6h5"/></g>
+ <text x="20" y="384" fill="#a6a0bf" font-size="9" letter-spacing="1.5">PROYECTOS</text>
+ <g font-size="11" fill="#c9c4dc"><circle cx="25" cy="409" r="4" fill="#a78bfa"/><text x="38" y="413">Portfolio personal</text><circle cx="25" cy="435" r="4" fill="#52b8a8"/><text x="38" y="439">Prototipo de videojuego</text><circle cx="25" cy="461" r="4" fill="#e6ab55"/><text x="38" y="465">Ruta de aprendizaje</text></g>
+ <rect x="205" width="895" height="58" fill="#fff"/><path d="M205 58h895" stroke="#dedce9"/>
+ <text x="231" y="35" font-size="13" fill="#6e7087">Workspace  /</text><text x="325" y="35" font-size="13" fill="#22223a" font-weight="650">Resumen</text>
+ <rect x="957" y="13" width="120" height="32" rx="8" fill="#7353d6"/><text x="970" y="34" fill="#fff" font-size="12" font-weight="650">＋ Nuevo proyecto</text>
+ <rect x="228" y="80" width="849" height="184" rx="16" fill="url(#hero)"/>
+ <text x="255" y="112" fill="#ded3ff" font-size="10" letter-spacing="2" font-weight="700">TU ESPACIO DE TRABAJO</text>
+ <text x="253" y="154" fill="#fff" font-size="36" font-weight="750" letter-spacing="-2">Ideas en marcha</text>
+ <text x="255" y="181" fill="#ede8ff" font-size="13">Organiza proyectos, conecta recursos y sigue tus objetivos.</text>
+ <rect x="255" y="200" width="116" height="31" rx="8" fill="#fff"/><text x="268" y="220" fill="#5133ac" font-size="12" font-weight="650">＋ Crear proyecto</text>
+ <g transform="translate(755 91) rotate(-10 100 70)"><rect x="5" y="7" width="200" height="133" rx="13" fill="#5135ad" opacity=".5"/><rect width="200" height="133" rx="13" fill="#a78cf4" stroke="#d7c8ff"/><path d="M15 34h170" stroke="#d8caff"/><g fill="#d9cbff"><rect x="15" y="15" width="47" height="6" rx="3"/><rect x="15" y="47" width="46" height="65" rx="6"/><rect x="76" y="47" width="46" height="45" rx="6"/><rect x="137" y="47" width="46" height="55" rx="6"/></g></g>
+ <g transform="translate(831 155) rotate(8)"><rect x="3" y="5" width="166" height="92" rx="10" fill="#49309b" opacity=".4"/><rect width="166" height="92" rx="10" fill="url(#art)" stroke="#fff"/><circle cx="19" cy="21" r="8" fill="#7957e8"/><path d="m15 21 3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/><rect x="35" y="16" width="91" height="7" rx="3" fill="#8165d7"/><rect x="14" y="41" width="137" height="5" rx="2" fill="#ac9ae6"/><rect x="14" y="54" width="104" height="5" rx="2" fill="#ac9ae6"/><rect x="14" y="72" width="137" height="7" rx="3" fill="#b9a8eb"/><rect x="14" y="72" width="86" height="7" rx="3" fill="#7957e8"/></g>
+ <g filter="url(#shadow)" fill="#fff" stroke="#e1e0ec">
+  <rect x="228" y="282" width="201" height="65" rx="12"/><rect x="444" y="282" width="201" height="65" rx="12"/>
+  <rect x="660" y="282" width="201" height="65" rx="12"/><rect x="876" y="282" width="201" height="65" rx="12"/>
+ </g>
+ <g fill="#eee8ff"><rect x="241" y="297" width="34" height="34" rx="9"/><rect x="457" y="297" width="34" height="34" rx="9" fill="#e4eeff"/><rect x="673" y="297" width="34" height="34" rx="9" fill="#e0f5ef"/><rect x="889" y="297" width="34" height="34" rx="9" fill="#fff0d6"/></g>
+ <g fill="#6e7087" font-size="11"><text x="284" y="305">Proyectos activos</text><text x="500" y="305">Tareas en curso</text><text x="716" y="305">Completadas</text><text x="932" y="305">Objetivos</text></g>
+ <g fill="#22223a" font-size="22" font-weight="700"><text x="284" y="331">2</text><text x="500" y="331">2</text><text x="716" y="331">1</text><text x="932" y="331">1</text></g>
+ <text x="228" y="384" fill="#22223a" font-size="20" font-weight="700">Proyectos recientes</text>
+ <text x="1015" y="384" fill="#563bb1" font-size="12">Ver todos →</text>
+ <g filter="url(#shadow)" fill="#fff" stroke="#e1e0ec"><rect x="228" y="400" width="272" height="193" rx="13"/><rect x="517" y="400" width="272" height="193" rx="13"/><rect x="806" y="400" width="271" height="193" rx="13"/></g>
+ <path d="M241 400h246q13 0 13 13v48H228v-48q0-13 13-13" fill="#8f71e6"/>
+ <path d="M530 400h246q13 0 13 13v48H517v-48q0-13 13-13" fill="#53ac9d"/>
+ <path d="M819 400h245q13 0 13 13v48H806v-48q0-13 13-13" fill="#e7ae59"/>
+ <g fill="#22223a" font-size="15" font-weight="700"><text x="243" y="494">Portfolio personal</text><text x="532" y="494">Prototipo de videojuego</text><text x="821" y="494">Ruta de aprendizaje</text></g>
+ <g fill="#6e7087" font-size="11"><text x="243" y="518">Diseñar y publicar una web</text><text x="532" y="518">Explorar una mecánica</text><text x="821" y="518">Organizar objetivos de Java</text><text x="243" y="550">1 de 3 tareas</text><text x="532" y="550">0 de 1 tareas</text><text x="821" y="550">0 de 1 tareas</text></g>
+ <g fill="#e9e7f2"><rect x="243" y="563" width="240" height="6" rx="3"/><rect x="532" y="563" width="240" height="6" rx="3"/><rect x="821" y="563" width="240" height="6" rx="3"/></g>
+ <rect x="243" y="563" width="80" height="6" rx="3" fill="#7353d6"/>
+</g>
+</svg>

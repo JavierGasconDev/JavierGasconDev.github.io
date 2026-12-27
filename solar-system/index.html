@@ -1,67 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explorador interactivo del sistema solar, una simulación visual de órbitas en el navegador.">
-  <title>Solar System Explorer | Javier Gascón</title>
-  <link rel="icon" href="../assets/icon.PNG">
-  <link rel="stylesheet" href="./solar.css">
-  <script src="./solar.js" defer></script>
+  <meta http-equiv="refresh" content="0;url=./dist/index.html">
+  <title>Solar System Explorer</title>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="../index.html#tech-projects"><span class="brand-dot"></span> Javier Gascón <span class="mono muted">// dev</span></a>
-    <div class="top-actions">
-      <a class="back" href="../index.html#tech-projects" data-i18n="back">← Portfolio</a>
-      <button id="language" type="button" aria-label="Cambiar idioma / Change language">ES / EN</button>
-    </div>
-  </header>
-  <main>
-    <div class="intro">
-      <div>
-        <div class="eyebrow"><span class="live-dot"></span> TECH // 03 <span class="divider">/</span> <span data-i18n="lab">LABORATORIO INTERACTIVO</span></div>
-        <h1>Solar System <span>Explorer</span></h1>
-        <p data-i18n="subtitle">Explora las órbitas y descubre los mundos de nuestro sistema solar.</p>
-      </div>
-      <span class="edition mono">WEB GRAPHICS <span> / </span> 01</span>
-    </div>
-    <section class="console" aria-label="Solar System Explorer">
-      <div class="workspace">
-        <div class="viewport" id="viewport">
-          <canvas id="space" tabindex="0" aria-label="Vista orbital interactiva. Usa los controles para girar y acercar."></canvas>
-          <div class="hud hud-top"><span><i></i> <span data-i18n="live">VISTA ORBITAL</span></span><span id="fps">— FPS</span></div>
-          <div class="hud hud-bottom"><span data-i18n="hint">Arrastra para girar · Rueda para zoom</span></div>
-          <div class="camera-controls">
-            <button type="button" id="zoom-in" aria-label="Acercar / Zoom in">+</button>
-            <button type="button" id="zoom-out" aria-label="Alejar / Zoom out">−</button>
-            <button type="button" id="reset" data-i18n="reset">Restablecer</button>
-          </div>
-        </div>
-        <aside class="inspector">
-          <div class="eyebrow small" data-i18n="selected">OBJETO SELECCIONADO</div>
-          <div class="object-heading"><span id="swatch"></span><h2 id="object-name">Tierra</h2></div>
-          <div id="object-type" class="type"></div>
-          <p id="object-description"></p>
-          <button type="button" id="focus-object" data-i18n="focus">Centrar objeto</button>
-          <dl id="facts"></dl>
-        </aside>
-      </div>
-      <div class="transport">
-        <button type="button" id="play" class="primary">Ⅱ <span data-i18n="pause">Pausar</span></button>
-        <label for="speed" data-i18n="speed">Velocidad</label>
-        <input id="speed" type="range" min="0" max="4" step="1" value="2">
-        <output id="speed-value" for="speed">1×</output>
-        <label class="toggle"><input id="orbits" type="checkbox" checked> <span data-i18n="orbits">Órbitas</span></label>
-        <label class="toggle"><input id="labels" type="checkbox" checked> <span data-i18n="labels">Nombres</span></label>
-      </div>
-    </section>
-    <section class="catalog">
-      <div class="catalog-title"><div class="eyebrow small" data-i18n="catalog">CATÁLOGO DE OBJETOS</div><span class="mono muted">01 — 09</span></div>
-      <div id="objects" class="objects"></div>
-    </section>
-    <p class="note" data-i18n="note">Representación artística. Tamaños, distancias y velocidades están ajustados para facilitar la exploración. Datos físicos aproximados.</p>
-    <noscript>Activa JavaScript para utilizar el explorador. Enable JavaScript to use the explorer.</noscript>
-  </main>
-</body>
+<body><a href="./dist/index.html">Abrir Solar System Explorer</a></body>
 </html>

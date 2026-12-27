@@ -70,11 +70,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             tech_kicker: '02 // Proyectos Tecnológicos',
             tech_title: 'Software',
-            tech_desc: 'Espacio reservado para proyectos de software, sistemas multimedia, robótica e investigación aplicada. Próximamente documentados.',
+            tech_desc: 'Proyectos de software y gráficos interactivos con arquitectura, funcionalidades y demos documentadas.',
 
             tech_status: 'Próximamente',
-            tech_01_title: 'Proyecto Tecnológico 01',
-            tech_01_desc: 'Espacio reservado para el primer proyecto tecnológico. Aquí se documentarán arquitectura, retos técnicos, stack utilizado y resultados.',
+            tech_01_title: 'Workbench',
+            tech_01_desc: 'Espacio de trabajo personal con proyectos, tablero Kanban, notas, recursos y objetivos. API REST con Spring Boot y persistencia en H2.',
+            tech_01_cta: 'Ver proyecto',
             tech_01_tag_1: 'Software',
             tech_01_tag_2: 'Sistemas',
             tech_01_tag_3: 'Por completar',
@@ -82,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_02_title: 'Nexus — Launcher & Biblioteca',
             tech_02_desc: 'Aplicación de escritorio offline-first con Electron, React 19, TypeScript y SQLite que unifica juegos de Steam, Epic, GOG y emuladores con metadatos automáticos, música temática y soporte de mando.',
             tech_02_cta: 'Ver proyecto',
-            tech_03_desc: 'Explorador interactivo del sistema solar con órbitas animadas, cámara orbital y superficies planetarias procedurales, ejecutado directamente en el navegador.',
+            tech_03_desc: 'Explorador 3D del sistema solar con Three.js, texturas planetarias, iluminación dinámica y viajes de cámara entre planetas.',
             tech_03_cta: 'Abrir demo',
 
             tech_card_hint: 'En preparación · Editable',
@@ -176,11 +177,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             tech_kicker: '02 // Tech Projects',
             tech_title: 'Software',
-            tech_desc: 'Dedicated space for software engineering, multimedia systems, robotics, and applied R&D projects. Documentation coming soon.',
+            tech_desc: 'Software and interactive graphics projects with documented architecture, features and demos.',
 
             tech_status: 'Coming soon',
-            tech_01_title: 'Tech Project 01',
-            tech_01_desc: 'Placeholder slot for the first technological project. Ready for architecture notes, technical challenges, stack details, and results.',
+            tech_01_title: 'Workbench',
+            tech_01_desc: 'Personal workspace for projects, a Kanban board, notes, resources and goals. Spring Boot REST API with H2 persistence.',
+            tech_01_cta: 'View project',
             tech_01_tag_1: 'Software',
             tech_01_tag_2: 'Systems',
             tech_01_tag_3: 'TBD',
@@ -188,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_02_title: 'Nexus — Launcher & Library',
             tech_02_desc: 'Offline-first desktop app built with Electron, React 19, TypeScript, and SQLite unifying Steam, Epic, GOG, and emulators with automated metadata, theme music, and gamepad support.',
             tech_02_cta: 'View project',
-            tech_03_desc: 'Interactive solar system explorer with animated orbits, an orbital camera and procedural planetary surfaces, running directly in the browser.',
+            tech_03_desc: 'A 3D solar system explorer with Three.js, planetary textures, dynamic lighting and cinematic camera travel between planets.',
             tech_03_cta: 'Open demo',
 
             tech_card_hint: 'Draft slot · Ready to edit',

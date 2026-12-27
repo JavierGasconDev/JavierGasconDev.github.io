@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b17">
+  <meta name="description" content="Explorador 3D interactivo del sistema solar con Three.js.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <title>Solar System Explorer | Javier Gascón</title>
+  <script type="module" src="./main.ts"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html#tech-projects"><span class="brand-dot"></span> Javier Gascón <span class="mono muted">// dev</span></a>
+    <div class="top-actions"><a class="back" href="../../index.html#tech-projects" data-i18n="back">← Portfolio</a><button id="language" type="button" aria-label="Cambiar idioma / Change language">ES / EN</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span> TECH // 03 <span class="divider">/</span> <span data-i18n="lab">LABORATORIO INTERACTIVO</span></div>
+        <h1>Solar System <span>Explorer</span></h1>
+        <p data-i18n="subtitle">Explora las órbitas y descubre los mundos de nuestro sistema solar.</p>
+      </div>
+      <span class="edition mono">WEBGL 2 <span>/</span> THREE.JS</span>
+    </section>
+    <section class="console" aria-label="Solar System Explorer">
+      <div class="workspace">
+        <div class="viewport" id="viewport" tabindex="0" aria-label="Escena 3D interactiva">
+          <div id="renderer"></div>
+          <div id="scene-labels" aria-hidden="true"></div>
+          <div class="hud hud-top"><span><i></i><span data-i18n="live">VISTA ORBITAL</span></span><span id="fps">— FPS</span></div>
+          <div class="hud hud-bottom"><span data-i18n="hint">Arrastra para girar · Rueda para zoom</span></div>
+          <div class="camera-controls">
+            <button type="button" id="zoom-in" aria-label="Acercar / Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Alejar / Zoom out">−</button>
+            <button type="button" id="reset" data-i18n="reset">Restablecer</button>
+          </div>
+          <div id="fallback" hidden data-i18n="fallback">WebGL no está disponible en este dispositivo.</div>
+        </div>
+        <aside class="inspector">
+          <div class="eyebrow small" data-i18n="selected">OBJETO SELECCIONADO</div>
+          <div class="planet-preview" id="preview"></div>
+          <div class="object-heading"><span id="swatch"></span><h2 id="object-name">Tierra</h2></div>
+          <div id="object-type" class="type"></div>
+          <p id="object-description"></p>
+          <button type="button" id="focus-object" data-i18n="focus">Centrar objeto</button>
+          <dl id="facts"></dl>
+        </aside>
+      </div>
+      <div class="transport">
+        <button type="button" id="play" class="primary">Ⅱ Pausar</button>
+        <label for="speed" data-i18n="speed">Velocidad</label>
+        <input id="speed" type="range" min="0" max="4" step="1" value="2">
+        <output id="speed-value" for="speed">1×</output>
+        <label class="toggle"><input id="orbits" type="checkbox" checked><span data-i18n="orbits">Órbitas</span></label>
+        <label class="toggle"><input id="labels" type="checkbox" checked><span data-i18n="labels">Nombres</span></label>
+      </div>
+    </section>
+    <section class="catalog">
+      <div class="catalog-title"><div class="eyebrow small" data-i18n="catalog">CATÁLOGO DE OBJETOS</div><span class="mono muted">01 — 09</span></div>
+      <div id="objects" class="objects"></div>
+    </section>
+    <p class="note" data-i18n="note">Representación artística. Tamaños, distancias y velocidades están ajustados para facilitar la exploración. Datos físicos aproximados.</p>
+    <p class="credits">Textures by <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+  </main>
+  <noscript>Activa JavaScript para usar el explorador. Enable JavaScript to use the explorer.</noscript>
+</body>
+</html>

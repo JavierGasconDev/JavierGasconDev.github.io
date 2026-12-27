@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Workbench, espacio de trabajo personal con Java 21, Spring Boot, JPA y H2. Arquitectura, funcionalidades y código fuente.">
+    <title>Workbench — Personal Workspace | Javier Gascón Pinedo</title>
+    <link rel="icon" href="../assets/icon.PNG" type="image/png">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/mediaquery-index.css">
+    <link rel="stylesheet" href="../css/mediaquery-project.css">
+    <link rel="stylesheet" href="../css/workbench-project.css">
+    <script src="../script/i18n.js" defer></script>
+    <script src="./script_workbench.js" defer></script>
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
+    <header class="navbar">
+        <div class="navbar__inner">
+            <a href="../index.html" class="brand" aria-label="Javier Gascón Pinedo">
+                <span class="brand__dot" aria-hidden="true"></span><span>Javier Gascón</span><span class="brand__mono">// dev</span>
+            </a>
+            <nav class="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../index.html" data-lang-key="home">Inicio</a></li>
+                    <li><a href="#architecture" data-lang-key="architecture">Arquitectura</a></li>
+                    <li><a href="#contact" data-lang-key="contact">Contacto</a></li>
+                </ul>
+                <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to English">
+                    <span class="lang-toggle__active">ES</span><span class="lang-toggle__sep">/</span><span>EN</span>
+                </button>
+            </nav>
+            <button class="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">
+                <span class="line"></span><span class="line"></span><span class="line"></span>
+            </button>
+        </div>
+    </header>
+    <main class="project-page workbench-page">
+        <div class="container">
+            <a href="../index.html#tech-projects" class="back-link" data-lang-key="back">← Volver a proyectos tecnológicos</a>
+            <section class="project-hero project-hero--tech fade-in">
+                <span class="project-hero__kicker project-hero__kicker--tech" data-lang-key="kicker">TECH // 01 · Aplicación web</span>
+                <h1>Workbench</h1>
+                <div class="project-meta-row">
+                    <span data-lang-key="type">Tipo · Espacio de trabajo personal</span>
+                    <span data-lang-key="runtime">Ejecución · Local</span>
+                </div>
+                <div class="tags">
+                    <span class="tag tag--tech">Java 21</span><span class="tag tag--tech">Spring Boot</span>
+                    <span class="tag">Spring Data JPA</span><span class="tag">H2</span>
+                    <span class="tag">HTML / CSS / JavaScript</span>
+                </div>
+                <p class="project-description" data-lang-key="intro">Workbench reúne proyectos, tareas, notas, recursos y objetivos en un espacio de trabajo personal. Su interfaz permite seguir el progreso y organizar tareas en un tablero Kanban, con los datos persistidos mediante una API REST.</p>
+                <div class="project-links">
+                    <a class="project-ext-btn" href="../assets/projects/workbench/workbench-source.zip" download data-lang-key="download">↓ Descargar código fuente</a>
+                    <a class="project-ext-btn" href="#architecture" data-lang-key="explore">Ver arquitectura ↓</a>
+                </div>
+                <figure class="workbench-figure">
+                    <div class="project-cover-frame">
+                        <img src="../assets/projects/workbench/dashboard.svg" alt="Recreación del panel de Workbench con navegación, métricas y tarjetas de proyectos" data-lang-alt="preview_alt">
+                    </div>
+                    <figcaption data-lang-key="preview_caption">Recreación ilustrativa del panel de Workbench con datos de ejemplo.</figcaption>
+                </figure>
+            </section>
+            <section class="contributions-section" id="architecture">
+                <h2 data-lang-key="architecture_title">Arquitectura y funcionalidades</h2>
+                <div class="contributions">
+                    <article class="contribution-item fade-in">
+                        <h3 data-lang-key="flow_title">Flujo de la aplicación</h3>
+                        <p data-lang-key="flow_intro">La interfaz consume la API REST de Spring Boot. El servicio valida las operaciones y utiliza Spring Data JPA para persistir los elementos en H2.</p>
+                        <div class="arch-grid">
+                            <div class="arch-box"><span class="arch-box__label">01 / UI</span><p data-lang-key="ui">HTML, CSS y JavaScript nativos. Panel, tablero Kanban, formularios y navegación entre proyectos.</p></div>
+                            <div class="arch-box"><span class="arch-box__label">02 / Spring Boot</span><p data-lang-key="backend">Controlador REST y servicio de aplicación. Validación de elementos, versiones y registro de actividad.</p></div>
+                            <div class="arch-box"><span class="arch-box__label">03 / JPA + H2</span><p data-lang-key="db">Repositorio JPA y base H2 en archivo local. Los elementos se relacionan con su proyecto padre.</p></div>
+                        </div>
+                    </article>
+                    <article class="contribution-item fade-in">
+                        <h3 data-lang-key="features_title">Funcionalidades</h3>
+                        <ul>
+                            <li data-lang-key="feature1">Resumen de proyectos, tareas, objetivos y actividad reciente.</li>
+                            <li data-lang-key="feature2">Tablero Kanban con tareas pendientes, en curso y completadas.</li>
+                            <li data-lang-key="feature3">Notas de texto y recursos enlazados a cada proyecto.</li>
+                            <li data-lang-key="feature4">Objetivos con progreso numérico y edición de elementos.</li>
+                        </ul>
+                    </article>
+                    <article class="contribution-item fade-in">
+                        <h3 data-lang-key="challenge_title">Control de cambios</h3>
+                        <p data-lang-key="challenge">Cada elemento incluye una versión de JPA. Al editarlo, la API compara la versión recibida con la almacenada y rechaza una edición desactualizada. Los cambios generan entradas de actividad asociadas al proyecto.</p>
+                    </article>
+                    <article class="contribution-item fade-in">
+                        <h3 data-lang-key="run_title">Ejecución local</h3>
+                        <p data-lang-key="run">El código descargable incluye el proyecto Maven, la interfaz y las pruebas de integración. Con JDK 21 y Maven instalados, ejecuta el siguiente comando desde la carpeta del proyecto.</p>
+                        <pre class="workbench-command"><code>mvn spring-boot:run</code></pre>
+                        <p data-lang-key="run_note">La aplicación se abre en http://127.0.0.1:8080. Los datos se guardan en la base H2 local.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-card fade-in">
+                <span class="section__kicker section__kicker--neutral" data-lang-key="contact">Contacto</span>
+                <h2 data-lang-key="talk">¿Hablamos?</h2>
+                <p class="contact-card__text" data-lang-key="reach">Puedes escribirme directamente a:</p>
+                <div class="contact-email-row">
+                    <a class="contact-card__email" href="mailto:javier.gascon.14@gmail.com">javier.gascon.14@gmail.com</a>
+                    <button type="button" class="copy-email-btn" data-email="javier.gascon.14@gmail.com" data-lang-key="copy">Copiar correo</button>
+                </div>
+            </div>
+            <footer class="footer-bottom">
+                <span data-lang-key="copyright">© 2026 Javier Gascón Pinedo. Todos los derechos reservados.</span>
+                <span>Workbench · Java + Spring Boot</span>
+            </footer>
+        </div>
+    </section>
+</body>
+</html>

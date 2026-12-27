@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-label="Workbench">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#251b50"/><stop offset=".55" stop-color="#5538a7"/><stop offset="1" stop-color="#916cf1"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#e6dbff"/><stop offset="1" stop-color="#9f83ee"/></linearGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#d9caff" stroke-opacity=".13"/></pattern>
+</defs>
+<rect width="800" height="340" fill="url(#bg)"/><rect width="800" height="340" fill="url(#grid)"/>
+<g transform="translate(427 45) rotate(-9 130 90)">
+ <rect x="8" y="9" width="260" height="173" rx="18" fill="#271653" opacity=".5"/>
+ <rect width="260" height="173" rx="18" fill="#a58af6" stroke="#d8caff" stroke-width="2"/>
+ <path d="M16 40h228" stroke="#d7c8ff"/><rect x="17" y="17" width="63" height="8" rx="4" fill="#e1d6ff"/>
+ <g fill="#e4d9ff"><rect x="17" y="54" width="65" height="89" rx="7"/><rect x="99" y="54" width="65" height="56" rx="7"/><rect x="181" y="54" width="63" height="72" rx="7"/></g>
+</g>
+<g transform="translate(531 170) rotate(8 95 55)">
+ <rect x="4" y="6" width="195" height="116" rx="13" fill="#38246f" opacity=".5"/>
+ <rect width="195" height="116" rx="13" fill="url(#panel)" stroke="#fff" stroke-width="2"/>
+ <circle cx="22" cy="24" r="9" fill="#7957e8"/><path d="m18 24 3 3 6-7" fill="none" stroke="#fff" stroke-width="2"/>
+ <rect x="40" y="20" width="110" height="8" rx="4" fill="#8165d7"/>
+ <g fill="#a894e8"><rect x="16" y="46" width="160" height="6" rx="3"/><rect x="16" y="60" width="124" height="6" rx="3"/></g>
+ <rect x="16" y="85" width="160" height="8" rx="4" fill="#c6b7ef"/><rect x="16" y="85" width="105" height="8" rx="4" fill="#7957e8"/>
+</g>
+<rect x="47" y="89" width="55" height="55" rx="16" fill="#9678f2"/><text x="57" y="126" font-family="system-ui,sans-serif" font-size="32" font-weight="800" fill="#fff">W</text>
+<text x="47" y="201" font-family="system-ui,sans-serif" font-size="47" font-weight="750" letter-spacing="-2.5" fill="#fff">Workbench</text>
+<text x="49" y="229" font-family="monospace" font-size="13" letter-spacing="2" fill="#e0d5ff">PERSONAL WORKSPACE</text>
+</svg>
