@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             skill_engines_tag: 'Motores',
             skill_engines_title: 'Unreal Engine 5 & Unity',
-            skill_engines_desc: 'Desarrollo de videojuegos 2D y 3D, diseño de mecánicas, sistemas de IA e interfaces interactivas.',
+            skill_engines_desc: 'Desarrollo de videojuegos 2D y 3D, diseño de mecánicas, sistemas de IA e interfaces.',
 
             skill_softdev_tag: 'Ingeniería',
             skill_softdev_title: 'Calidad y Arquitectura',
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             skill_engines_tag: 'Engines',
             skill_engines_title: 'Unreal Engine 5 & Unity',
-            skill_engines_desc: '2D and 3D game development, gameplay mechanics design, AI systems, and interactive interfaces.',
+            skill_engines_desc: '2D and 3D game development, gameplay mechanics design, AI systems, and interfaces.',
 
             skill_softdev_tag: 'Engineering',
             skill_softdev_title: 'Quality & Architecture',
