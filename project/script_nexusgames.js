@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const texts = {
         es: {
+            github_link: 'Ver repositorio en GitHub ↗',
             page_title: 'Nexus — Launcher y Biblioteca de Videojuegos | Javier Gascón Pinedo',
             nav_home: 'Inicio',
             nav_dev: 'Arquitectura',
@@ -44,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_copy: '© 2026 Javier Gascón Pinedo. Todos los derechos reservados.'
         },
         en: {
+            github_link: 'View GitHub repository ↗',
             page_title: 'Nexus — Video Game Library & Launcher | Javier Gascón Pinedo',
             nav_home: 'Home',
             nav_dev: 'Architecture',
