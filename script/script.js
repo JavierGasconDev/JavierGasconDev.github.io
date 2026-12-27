@@ -76,6 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_01_title: 'Workbench',
             tech_01_desc: 'Espacio de trabajo personal con proyectos, tablero Kanban, notas, recursos y objetivos. API REST con Spring Boot y persistencia en H2.',
             tech_01_cta: 'Ver proyecto',
+            tech_01_badge: 'Aplicación Web',
             tech_01_tag_1: 'Software',
             tech_01_tag_2: 'Sistemas',
             tech_01_tag_3: 'Por completar',
@@ -83,8 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_02_title: 'Nexus — Launcher & Biblioteca',
             tech_02_desc: 'Aplicación de escritorio offline-first con Electron, React 19, TypeScript y SQLite que unifica juegos de Steam, Epic, GOG y emuladores con metadatos automáticos, música temática y soporte de mando.',
             tech_02_cta: 'Ver proyecto',
+            tech_02_badge: 'App de Escritorio',
             tech_03_desc: 'Explorador 3D del sistema solar con Three.js, texturas planetarias, iluminación dinámica y viajes de cámara entre planetas.',
             tech_03_cta: 'Abrir demo',
+            tech_03_badge: 'Demo 3D Interactiva',
 
             tech_card_hint: 'En preparación · Editable',
 
@@ -183,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_01_title: 'Workbench',
             tech_01_desc: 'Personal workspace for projects, a Kanban board, notes, resources and goals. Spring Boot REST API with H2 persistence.',
             tech_01_cta: 'View project',
+            tech_01_badge: 'Web Application',
             tech_01_tag_1: 'Software',
             tech_01_tag_2: 'Systems',
             tech_01_tag_3: 'TBD',
@@ -190,8 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
             tech_02_title: 'Nexus — Launcher & Library',
             tech_02_desc: 'Offline-first desktop app built with Electron, React 19, TypeScript, and SQLite unifying Steam, Epic, GOG, and emulators with automated metadata, theme music, and gamepad support.',
             tech_02_cta: 'View project',
+            tech_02_badge: 'Desktop App',
             tech_03_desc: 'A 3D solar system explorer with Three.js, planetary textures, dynamic lighting and cinematic camera travel between planets.',
             tech_03_cta: 'Open demo',
+            tech_03_badge: 'Interactive 3D Demo',
 
             tech_card_hint: 'Draft slot · Ready to edit',
 
