@@ -25,7 +25,9 @@ function translate() {
   document.documentElement.lang = lang;
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(node => {
     const key = node.dataset.i18n as Word;
-    if (key in words[lang]) node.textContent = words[lang][key];
+    if (key === 'hint' && matchMedia('(pointer: coarse)').matches) {
+      node.textContent = lang === 'es' ? 'Arrastra para girar · Pellizca para zoom' : 'Drag to rotate · Pinch to zoom';
+    } else if (key in words[lang]) node.textContent = words[lang][key];
   });
   $('language').textContent = lang === 'es' ? 'ES / EN' : 'EN / ES';
   $('fallback').textContent = lang === 'es' ? 'WebGL no está disponible en este dispositivo.' : 'WebGL is unavailable on this device.';
@@ -65,7 +67,10 @@ function renderCatalog() {
   }));
 }
 function select(i: number, focus: boolean) {
-  selected = i; updateInspector(); renderCatalog();
+  selected = i; updateInspector();
+  $('objects').querySelectorAll('button').forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(index === selected));
+  });
   if (focus) sceneApi?.focus(i);
 }
 function updatePlay() {

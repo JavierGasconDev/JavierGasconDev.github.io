@@ -57,19 +57,31 @@
         const hamburger = document.querySelector('.hamburger');
         const navMenu = document.querySelector('.nav-menu');
         if (hamburger && navMenu) {
+            if (!navMenu.id) navMenu.id = 'portfolio-nav-menu';
+            hamburger.setAttribute('aria-controls', navMenu.id);
+            function closeMenu() {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
             hamburger.addEventListener('click', () => {
                 const isOpen = navMenu.classList.toggle('active');
                 hamburger.classList.toggle('active', isOpen);
                 hamburger.setAttribute('aria-expanded', String(isOpen));
             });
 
-            navMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navMenu.classList.remove('active');
-                    hamburger.classList.remove('active');
-                    hamburger.setAttribute('aria-expanded', 'false');
-                });
+            navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+            document.addEventListener('click', event => {
+                if (navMenu.classList.contains('active') && !navMenu.contains(event.target) && !hamburger.contains(event.target)) closeMenu();
             });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                    closeMenu();
+                    hamburger.focus();
+                }
+            });
+            const mobileMenu = window.matchMedia('(max-width: 768px)');
+            mobileMenu.addEventListener('change', event => { if (!event.matches) closeMenu(); });
         }
 
         // Copy email button
@@ -111,6 +123,7 @@
                 });
             }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
+            document.documentElement.classList.add('js-reveal');
             faders.forEach(el => fadeObserver.observe(el));
         } else {
             faders.forEach(el => el.classList.add('appear'));

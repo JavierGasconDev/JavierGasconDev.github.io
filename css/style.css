@@ -1207,14 +1207,14 @@ button {
 }
 
 /* --- Scroll Reveal --- */
-.fade-in {
+.js-reveal .fade-in {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     will-change: opacity, transform;
 }
 
-.fade-in.appear {
+.js-reveal .fade-in.appear {
     opacity: 1;
     transform: translateY(0);
 }
@@ -1223,7 +1223,8 @@ button {
     html {
         scroll-behavior: auto;
     }
-    .fade-in {
+    .js-reveal .fade-in,
+    .js-reveal .fade-in.appear {
         opacity: 1;
         transform: none;
         transition: none;

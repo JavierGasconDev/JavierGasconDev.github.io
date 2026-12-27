@@ -69,3 +69,23 @@ output{font-family:var(--mono);color:var(--accent);min-width:30px}
 @media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) 215px}.inspector{padding:16px 13px}.objects{grid-template-columns:repeat(5,minmax(0,1fr))}.edition{display:none}}
 @media(max-width:650px){main{padding-top:22px}.workspace{grid-template-columns:1fr}.viewport{height:390px}.inspector{border-left:0;border-top:1px solid var(--line)}.planet-preview{width:75px;height:75px;margin:9px 0}.inspector dl{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.objects{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar{height:56px}.brand .mono{display:none}.top-actions{gap:8px}.hud-bottom{font-size:.6rem}.transport{gap:9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(max-width:650px){
+  .console{display:flex;flex-direction:column}
+  .workspace{display:contents}
+  .viewport{order:1;height:clamp(280px,85vw,390px)}
+  .transport{order:2}
+  .inspector{order:3}
+  .camera-controls button{min-width:44px;min-height:44px}
+  .transport button,.top-actions button,.object-button{min-height:44px}
+  .toggle{min-height:44px}
+  .transport input[type=range]{flex:1;min-width:75px}
+  .scene-label{font-size:9px;padding:2px 4px}
+  .topbar{padding:0 12px}
+  main{padding-left:12px;padding-right:12px}
+  .hud-bottom{left:10px;right:10px}
+}
+@media(max-width:360px){
+  .brand{font-size:.9rem}
+  .top-actions{font-size:.75rem}
+  .camera-controls{right:8px}
+}
