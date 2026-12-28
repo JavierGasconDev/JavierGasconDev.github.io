@@ -42,7 +42,7 @@
 @media (max-width: 480px) {
     .mobile-device-container {
         height: auto;
-        aspect-ratio: 9 / 17;
+        aspect-ratio: 19 / 34;
         border-width: 10px;
         border-radius: 36px;
     }
