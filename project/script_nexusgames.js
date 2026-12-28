@@ -12,13 +12,14 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_dev: 'Arquitectura',
             nav_contact: 'Contacto',
             back_link: '← Volver a proyectos tecnológicos',
-            kicker: 'TECH // 02 · App de Escritorio',
+            kicker: 'Aplicación de escritorio',
             title: 'Nexus',
             screenshot_caption: 'Nexus Launcher · Biblioteca de Steam',
+            screenshot_alt: 'Ventana de Nexus Launcher con la biblioteca de juegos de Steam',
             role: 'Rol: <b>Desarrollador Único</b>',
             type: 'Tipo: <b>Aplicación Multiplataforma Offline-First</b>',
             targets: 'Targets: <b>Windows · Linux · macOS</b>',
-            desc_1: '<b>Nexus</b> es una aplicación de escritorio moderna diseñada como biblioteca centralizada y lanzador de videojuegos al estilo de <i>Playnite</i> o <i>LaunchBox</i>. Permite unificar juegos instalados de <b>Steam, Epic Games y GOG</b> junto con colecciones retro gestionadas mediante emuladores en una única interfaz rápida y completamente funcional sin conexión a internet.',
+            desc_1: '<b>Nexus</b> es una aplicación de escritorio que reúne juegos de <b>Steam, Epic Games y GOG</b> y colecciones retro gestionadas mediante emuladores. La biblioteca local puede consultarse sin conexión. Las integraciones de metadatos y medios en línea requieren internet.',
             desc_2: 'Construida sobre <b>Electron + React 19 + TypeScript</b> con base de datos embebida <b>SQLite</b> (<code>better-sqlite3</code> en modo WAL), comunicación segura por IPC y empaquetado listo para producción con <b>Electron Builder</b> (instalador NSIS para Windows, AppImage/deb en Linux y DMG en macOS).',
             section_core: 'Arquitectura y funcionalidades clave',
             c1_title: 'Arquitectura multicapa Electron (Main · Preload · Renderer)',
@@ -51,13 +52,14 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_dev: 'Architecture',
             nav_contact: 'Contact',
             back_link: '← Back to tech projects',
-            kicker: 'TECH // 02 · Desktop App',
+            kicker: 'Desktop application',
             title: 'Nexus',
             screenshot_caption: 'Nexus Launcher · Steam Library',
+            screenshot_alt: 'Nexus Launcher window showing the Steam game library',
             role: 'Role: <b>Solo Developer</b>',
             type: 'Type: <b>Offline-First Cross-Platform App</b>',
             targets: 'Targets: <b>Windows · Linux · macOS</b>',
-            desc_1: '<b>Nexus</b> is a modern desktop application built as a centralized video game library and launcher inspired by <i>Playnite</i> and <i>LaunchBox</i>. It unifies installed games from <b>Steam, Epic Games, and GOG</b> alongside retro collections managed via emulators inside a fast, fully offline-capable interface.',
+            desc_1: '<b>Nexus</b> is a desktop application that brings together games from <b>Steam, Epic Games, and GOG</b> and retro collections managed through emulators. The local library is available offline. Online metadata and media integrations require an internet connection.',
             desc_2: 'Built on <b>Electron + React 19 + TypeScript</b> with an embedded <b>SQLite</b> database (<code>better-sqlite3</code> in WAL mode), secure IPC messaging, and production packaging via <b>Electron Builder</b> (NSIS installer for Windows, AppImage/deb for Linux, and DMG for macOS).',
             section_core: 'Architecture & Key Features',
             c1_title: 'Layered Electron Architecture (Main · Preload · Renderer)',
@@ -100,6 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-lang-html]').forEach(el => {
             const key = el.getAttribute('data-lang-html');
             if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        document.querySelectorAll('[data-lang-alt]').forEach(el => {
+            const key = el.getAttribute('data-lang-alt');
+            if (dict[key] !== undefined) el.alt = dict[key];
         });
 
         i18n.renderToggleButton(langToggle, currentLang);

@@ -1214,7 +1214,9 @@ button {
     will-change: opacity, transform;
 }
 
-.js-reveal .fade-in.appear {
+.js-reveal .fade-in.appear,
+.js-reveal .fade-in:focus-within,
+.js-reveal .fade-in:focus-visible {
     opacity: 1;
     transform: translateY(0);
 }

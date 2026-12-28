@@ -30,6 +30,19 @@
             `<span class="${lang === 'es' ? 'lang-toggle__active' : ''}">ES</span>` +
             `<span class="lang-toggle__sep">/</span>` +
             `<span class="${lang === 'en' ? 'lang-toggle__active' : ''}">EN</span>`;
+        updateNavigationLabels(lang);
+    }
+
+    function updateNavigationLabels(lang) {
+        const nav = document.querySelector('.nav-menu');
+        const hamburger = document.querySelector('.hamburger');
+        if (nav) nav.setAttribute('aria-label', lang === 'en' ? 'Main navigation' : 'Navegación principal');
+        if (hamburger) {
+            const open = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-label', lang === 'en'
+                ? (open ? 'Close menu' : 'Open menu')
+                : (open ? 'Cerrar menú' : 'Abrir menú'));
+        }
     }
 
     function initSharedUI() {
@@ -63,11 +76,13 @@
                 navMenu.classList.remove('active');
                 hamburger.classList.remove('active');
                 hamburger.setAttribute('aria-expanded', 'false');
+                updateNavigationLabels(getLang());
             }
             hamburger.addEventListener('click', () => {
                 const isOpen = navMenu.classList.toggle('active');
                 hamburger.classList.toggle('active', isOpen);
                 hamburger.setAttribute('aria-expanded', String(isOpen));
+                updateNavigationLabels(getLang());
             });
 
             navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
@@ -80,7 +95,7 @@
                     hamburger.focus();
                 }
             });
-            const mobileMenu = window.matchMedia('(max-width: 768px)');
+            const mobileMenu = window.matchMedia('(max-width: 960px)');
             mobileMenu.addEventListener('change', event => { if (!event.matches) closeMenu(); });
         }
 
@@ -89,23 +104,34 @@
             btn.addEventListener('click', async () => {
                 const email = btn.getAttribute('data-email') || '';
                 if (!email) return;
+                let copied = false;
                 try {
                     await navigator.clipboard.writeText(email);
+                    copied = true;
                 } catch (e) {
                     const temp = document.createElement('input');
                     temp.value = email;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
                     document.body.appendChild(temp);
-                    temp.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(temp);
+                    try {
+                        temp.select();
+                        copied = document.execCommand('copy');
+                    } catch (error) {
+                        copied = false;
+                    } finally {
+                        temp.remove();
+                        btn.focus();
+                    }
                 }
                 const lang = getLang();
-                const original = lang === 'en' ? 'Copy email' : 'Copiar correo';
-                btn.textContent = lang === 'en' ? 'Copied!' : '¡Copiado!';
-                btn.classList.add('copied');
+                btn.textContent = copied
+                    ? (lang === 'en' ? 'Copied!' : '¡Copiado!')
+                    : (lang === 'en' ? 'Copy failed' : 'No se pudo copiar');
+                btn.classList.toggle('copied', copied);
                 window.clearTimeout(btn._copyTimer);
                 btn._copyTimer = window.setTimeout(() => {
-                    btn.textContent = original;
+                    btn.textContent = getLang() === 'en' ? 'Copy email' : 'Copiar correo';
                     btn.classList.remove('copied');
                 }, 2000);
             });

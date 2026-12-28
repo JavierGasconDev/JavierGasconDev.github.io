@@ -41,7 +41,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
     .hamburger {
         display: inline-flex;
     }
@@ -94,7 +94,9 @@
         align-self: flex-start;
         min-height: 44px;
     }
+}
 
+@media (max-width: 768px) {
     .hero__grid > *, .trajectory-grid > *, .project-card > *,
     .tech-grid > *, .bento-grid > * {
         min-width: 0;
